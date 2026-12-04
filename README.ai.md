@@ -51,7 +51,7 @@ Vue 3 + Vite 的「两层公式编辑器」：CodeMirror 6 负责 Markdown 正�
 | `packages/editor/src/components/HeFormulaDialog.vue` | 弹窗容器：遮罩、标题、底部按钮、开关与打开时初始化 | 默认导出；`confirm(text, display)` |
 | `packages/editor/src/components/HeFormulaEditor.vue` | 共用编辑 UI：工具栏、分数/上下标/根式/积分/大型运算符/括号/函数/导数符号/极限和对数/运算符弹层、LaTeX 源码 textarea、结构化可编辑公式区、MathJax 预览、行间开关、符号面板、校验 | 默认导出；暴露 `focus` / `validate` / `clear` |
 | `packages/editor/src/components/HeMathInput.vue` | MathLive 输入封装，仅用于 EditorPage 内嵌示例 | 默认导出；暴露 `focus` / `insert` / `getValue` |
-| `packages/editor/src/components/toolbar/catalog/` | 工具栏纯数据与类型：`types.ts`、`tools.ts`（tools / symbols / symbolMap / popoverToolIds）、按弹层拆分的卡片数组与预览构建函数（fraction / scripts / root / integral / bigOperator / bracket / function / derivative / operator）、`previewUtils.ts`、`index.ts` barrel | 全部类型与常量 |
+| `packages/editor/src/components/toolbar/catalog/` | 工具栏纯数据与类型：`types.ts`、`tools.ts`（tools / symbols / symbolMap / popoverToolIds）、按弹层拆分的卡片数组与预览构建函数（fraction / scripts / root / integral / bigOperator / bracket / function / derivative / operator / matrix）、`previewUtils.ts`、`index.ts` barrel | 全部类型与常量 |
 | `packages/editor/src/components/toolbar/ToolCard.vue` | 弹层通用卡片：`title` / `html` / `text` 内容、`tall` / `wide` / `span2` 变体、`mathFont` 开关，`pick` 事件；全部卡片样式（含 `:deep()` 预览族）在此维护 | 默认导出；`pick` |
 | `packages/editor/src/components/formula/` | 结构化公式内核：`types.ts`（`ParsedNode`）、`commands.ts`（解析命令表 + 序列化反查表）、`parser.ts`（`parseLatex` 与读取器）、`renderer.ts`（`createFormulaRenderer(t)` → `create*Element` / `appendNodes` / `renderInto`）、`serializer.ts`（`serializeNodes`）、`dom.ts`（槽位文本 / 括号段 / 堆栈行 / 矩阵单元格 / 无障碍 key） | `parseLatex`、`createFormulaRenderer`、`serializeNodes`、`ParsedNode` |
 | `packages/editor/src/components/HeMathPreview.vue` | MathJax 单公式预览，空值显示占位 | 默认导出 |
@@ -68,7 +68,7 @@ Vue 3 + Vite 的「两层公式编辑器」：CodeMirror 6 负责 Markdown 正�
 | `packages/editor/src/styles/math-font.scss` | `HeMathFont`：通过 unicode-range 组合 KaTeX_Main 与 KaTeX_Math | `HeMathFont`、`.he-math-font` |
 | `packages/editor/vite.lib.config.ts` | 库模式构建：双入口（index/full）、vite-plugin-dts、external 策略、tex-svg 外置资产插件 | - |
 | `packages/editor/vitest.config.ts` | 单元测试配置：jsdom 环境 + @vitejs/plugin-vue，匹配 `src/**/*.{test,spec}.ts` | - |
-| `packages/editor/src/components/__tests__/` | 组件单元测试（`integral` 积分 / 围道积分 / 微分；`bracket` 括号 / 分隔符 / 单侧括号 / 事例堆栈 / 常用公式；`sum` 求和；`prod` 乘积与副积（含 5 板块结构）；`union` 并集与交集；`veeWedge` 或运算与与运算；`commonBigop` 常用大型运算符；`delete` 分式 / 上下标 / 大型运算符边界删除；`function` 三角 / 反函数 / 双曲 / 反双曲函数弹层 / 插入 / 解析 / 嵌套 / 跳出 / 整块删除与常用函数模板；`limitLog` 极限和对数弹层 / 下标槽 / 插入 / 解析 / 下标与参数互跳 / 分级删除 / 常用模板；`operator` 运算符弹层 / 纯文本卡与叠等号结构化节点插入 / 解析往返（`\mathrm` 剥壳与归一）/ 记号槽导航与整块删除 / 弹层互斥；`arrow` 运算符结构 12 卡 / 箭头标注节点插入 / `\xleftarrow`、`\xrightarrow` 与 `\overset`、`\underset` 组合解析往返 / 双槽互跳与分级退格 / 点击聚焦；`derivative` 重音符号 / 带标记花括号 / 带框公式 / 顶线与底线 / 常用导数对象；`matrix` 矩阵弹层 12 卡（空矩阵 8 卡 + 点 4 张省略号）/ 8 种行列插入与序列化 / `\begin{matrix}` 解析往返 / 跨格导航 / 删除 / 点号插入与 `\cdots`、`\ldots`、`\vdots`、`\ddots` 解析往返（`\ddots` 不被 `\ddot` 误判） / 点号字形与命令映射；均覆盖弹层 / 插入 / 解析 / 序列化 / 导航 / 删除） | `pnpm test` |
+| `packages/editor/src/components/__tests__/` | 组件单元测试（`integral` 积分 / 围道积分 / 微分；`bracket` 括号 / 分隔符 / 单侧括号 / 事例堆栈 / 常用公式；`sum` 求和；`prod` 乘积与副积（含 5 板块结构）；`union` 并集与交集；`veeWedge` 或运算与与运算；`commonBigop` 常用大型运算符；`delete` 分式 / 上下标 / 大型运算符边界删除；`function` 三角 / 反函数 / 双曲 / 反双曲函数弹层 / 插入 / 解析 / 嵌套 / 跳出 / 整块删除与常用函数模板；`limitLog` 极限和对数弹层 / 下标槽 / 插入 / 解析 / 下标与参数互跳 / 分级删除 / 常用模板；`operator` 运算符弹层 / 纯文本卡与叠等号结构化节点插入 / 解析往返（`\mathrm` 剥壳与归一）/ 记号槽导航与整块删除 / 弹层互斥；`arrow` 运算符结构 12 卡 / 箭头标注节点插入 / `\xleftarrow`、`\xrightarrow` 与 `\overset`、`\underset` 组合解析往返 / 双槽互跳与分级退格 / 点击聚焦；`derivative` 重音符号 / 带标记花括号 / 带框公式 / 顶线与底线 / 常用导数对象；`matrix` 矩阵弹层 16 卡（空矩阵 8 卡 + 点 4 张省略号 + 单位矩阵 4 张预填卡）/ 8 种行列插入与序列化 / `\begin{matrix}` 解析往返 / 跨格导航 / 删除 / 点号插入与 `\cdots`、`\ldots`、`\vdots`、`\ddots` 解析往返（`\ddots` 不被 `\ddot` 误判） / 点号字形与命令映射 / 单位矩阵 4 卡插入与空格分隔符往返；均覆盖弹层 / 插入 / 解析 / 序列化 / 导航 / 删除） | `pnpm test` |
 | `packages/editor/LICENSE` | AGPL-3.0 全文 + 商业双许可声明 + 第三方依赖清单 | - |
 | `apps/demo/src/App.vue` | 应用外壳：顶部导航、hash 路由、页面切换与标题同步 | - |
 | `apps/demo/src/main.ts` | `installDemoMessages()` 后 `app.use(HeMathEditor)` 整体安装 | - |
@@ -328,6 +328,7 @@ pnpm dev          # http://localhost:3100 手工验证
 71. 矩阵弹层「空矩阵」两行 × 四列共 8 张卡：点 2×2 插入 `\begin{matrix}&\\&\end{matrix}` 且光标在左上角单元格，四格输入后源码为 `\begin{matrix}a&b\\c&d\end{matrix}`；`↑` / `↓` 同列移动、`←` / `→` 同行相邻（行首 / 行尾跨到上一行末格 / 下一行首格），首行 `↑` / 末行 `↓` / 首格 `←` / 末格 `→` 跳出矩阵；首格开头 `Backspace`、末格末尾 `Delete` 整块删除，非边界格只在格间跳转；点击网格空白聚焦最近单元格；括号弹层两行堆栈卡插入 2×1 矩阵、圆括号 / 尖括号组合数卡为括号套 2×1 矩阵。
 72. 空槽占位框标记：空编辑器初始槽、分式空分子、矩阵空单元格等所有空文本槽挂 `me-text-slot--empty` 类（渲染器创建时按内容判定，`refreshEmptySlotMarks` 在渲染与每次输入同步后刷新），输入内容（含只剩零宽占位符时视为空）后标记移除、删空后恢复；编辑区样式用 `::before` 为带标记槽绘制与工具栏模板卡一致的虚线占位框。
 73. 矩阵弹层「点」板块 4 张省略号卡（⋯ / … / ⋮ / ⋱）：点击插入 `.me-dots` 纯展示节点（无文本槽，字形存 `data-glyph`），源码为 `\cdots` / `\ldots` / `\vdots` / `\ddots`；输入四种命令解析为对应字形且往返一致，`\ddots` 按 `isCommandAt` 词边界匹配不被 `\ddot` / `\dot` 误判；点号可插入矩阵单元格内外任意光标处，与文本混排往返保持。
+74. 矩阵弹层「单位矩阵」板块 4 张预填卡：2×2 / 3×3 单位矩阵（含 0）、2×2 对角矩阵 `\begin{matrix}1\\&1\end{matrix}`、3×3 反对角矩阵 `\begin{matrix}&&1\\&1&\\1&&\end{matrix}`；卡片预览为网格预填数字（空位留白），点击解析插入结构化矩阵并聚焦左上角单元格，对角 / 反对角的空单元格保留分隔符、源码往返原样。
 
 ## 8. 提交与版本规则（强制）
 

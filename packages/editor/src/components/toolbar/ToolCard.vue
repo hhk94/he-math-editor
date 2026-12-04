@@ -284,6 +284,14 @@ const emit = defineEmits<{ (e: 'pick'): void }>()
 	opacity: 0.45;
 }
 
+/* 单位矩阵卡片预览：预填数字的单元格居中，空位留白 */
+.he-tool-card__preview :deep(.matrix-preview__cell) {
+	display: block;
+	min-width: 16px;
+	text-align: center;
+	line-height: 1.2;
+}
+
 /* 省略号卡片预览：单个点号字形居中展示 */
 .he-tool-card__preview :deep(.dots-preview) {
 	display: inline-flex;

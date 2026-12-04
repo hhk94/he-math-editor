@@ -1,4 +1,4 @@
-import type { MatrixDotFormat, MatrixFormat } from './types'
+import type { MatrixDotFormat, MatrixFormat, MatrixIdentityFormat } from './types'
 
 /** 生成矩阵预览：rows×cols 虚线空框网格，仅用于工具栏弹窗 */
 export const matrixPreview = (rows: number, cols: number) => {
@@ -27,4 +27,53 @@ export const matrixDots: MatrixDotFormat[] = [
 	{ id: 'ldots', latex: '\\ldots', glyph: '…', preview: matrixDotPreview('…') },
 	{ id: 'vdots', latex: '\\vdots', glyph: '⋮', preview: matrixDotPreview('⋮') },
 	{ id: 'ddots', latex: '\\ddots', glyph: '⋱', preview: matrixDotPreview('⋱') }
+]
+
+/** 生成单位矩阵预览：复用虚线网格，单元格预填数字（null 为空白占位），仅用于工具栏弹窗 */
+export const matrixIdentityPreview = (entries: (string | null)[][]) => {
+	const cols = Math.max(...entries.map((row) => row.length))
+	const cells = entries
+		.map((row) =>
+			row.map((value) => `<span class="matrix-preview__cell">${value ?? ''}</span>`).join('')
+		)
+		.join('')
+	return `<span class="matrix-preview"><span class="matrix-preview__grid" style="grid-template-columns: repeat(${cols}, minmax(1.1em, auto)); grid-template-rows: repeat(${entries.length}, minmax(1.2em, auto))">${cells}</span></span>`
+}
+
+/** 「单位矩阵」板块 4 张卡：单位矩阵（含 0）与对角 / 反对角矩阵（空格保留分隔符） */
+export const matrixIdentities: MatrixIdentityFormat[] = [
+	{
+		id: 'identity2',
+		latex: '\\begin{matrix}1&0\\\\0&1\\end{matrix}',
+		preview: matrixIdentityPreview([
+			['1', '0'],
+			['0', '1']
+		])
+	},
+	{
+		id: 'diag2',
+		latex: '\\begin{matrix}1\\\\&1\\end{matrix}',
+		preview: matrixIdentityPreview([
+			['1', null],
+			[null, '1']
+		])
+	},
+	{
+		id: 'identity3',
+		latex: '\\begin{matrix}1&0&0\\\\0&1&0\\\\0&0&1\\end{matrix}',
+		preview: matrixIdentityPreview([
+			['1', '0', '0'],
+			['0', '1', '0'],
+			['0', '0', '1']
+		])
+	},
+	{
+		id: 'antiDiag3',
+		latex: '\\begin{matrix}&&1\\\\&1&\\\\1&&\\end{matrix}',
+		preview: matrixIdentityPreview([
+			[null, null, '1'],
+			[null, '1', null],
+			['1', null, null]
+		])
+	}
 ]
