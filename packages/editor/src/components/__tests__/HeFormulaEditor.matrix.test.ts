@@ -101,23 +101,23 @@ afterEach(() => {
 // ============ 弹层 ============
 
 describe('矩阵弹层', () => {
-	it('点击工具栏按钮打开弹层，标题为矩阵且包含 8 张模板卡', async () => {
+	it('点击工具栏按钮打开弹层，标题为矩阵，「空矩阵」「点」两个板块共 12 张卡', async () => {
 		wrapper = mountEditor()
 		await openMatrix(wrapper)
 
 		const dialog = wrapper.find('[role="dialog"]')
 		expect(dialog.exists()).toBe(true)
 		expect(dialog.attributes('aria-label')).toBe('矩阵')
-		expect(dialog.find('.he-tool-popover__section').text()).toBe('空矩阵')
-		expect(dialog.findAll('.he-tool-card')).toHaveLength(8)
+		expect(dialog.findAll('.he-tool-popover__section').map((el) => el.text())).toEqual(['空矩阵', '点'])
+		expect(dialog.findAll('.he-tool-card')).toHaveLength(12)
 	})
 
-	it('8 张卡片按 1×2 到 3×3 的顺序排列，预览框总数与行列数一致', async () => {
+	it('空矩阵 8 卡按 1×2 到 3×3 排列，预览框总数与行列数一致；「点」板块 4 卡为省略号字形', async () => {
 		wrapper = mountEditor()
 		await openMatrix(wrapper)
 
 		const cards = wrapper.find('[role="dialog"]').findAll('.he-tool-card')
-		expect(cards.map((card) => card.attributes('title'))).toEqual([
+		expect(cards.slice(0, 8).map((card) => card.attributes('title'))).toEqual([
 			'1×2 矩阵',
 			'2×1 矩阵',
 			'1×3 矩阵',
@@ -129,6 +129,14 @@ describe('矩阵弹层', () => {
 		])
 		const boxes = wrapper.findAll('.matrix-preview__box')
 		expect(boxes).toHaveLength(2 + 2 + 3 + 3 + 4 + 6 + 6 + 9)
+		expect(cards.slice(8).map((card) => card.attributes('title'))).toEqual([
+			'中置省略号',
+			'基线省略号',
+			'竖直省略号',
+			'对角省略号'
+		])
+		const glyphs = wrapper.findAll('.dots-preview').map((el) => el.text())
+		expect(glyphs).toEqual(['⋯', '…', '⋮', '⋱'])
 	})
 })
 
@@ -288,5 +296,90 @@ describe('矩阵删除', () => {
 
 		pressKey('Backspace')
 		expect(wrapper.findAll('.me-matrix')).toHaveLength(0)
+	})
+})
+
+// ============ 点（省略号） ============
+
+describe('矩阵弹层的「点」板块', () => {
+	it('点击中置省略号卡插入点号节点，序列化为 \\cdots', async () => {
+		wrapper = mountEditor()
+		await openMatrix(wrapper)
+		await pickCard(wrapper, 8)
+
+		const dots = wrapper.find('.me-dots')
+		expect(dots.exists()).toBe(true)
+		expect(dots.text()).toBe('⋯')
+		expect((dots.element as HTMLElement).dataset.glyph).toBe('⋯')
+		expect(lastEmitted(wrapper)).toBe('\\cdots')
+	})
+
+	it('四种省略号命令解析为点号节点并原样往返', async () => {
+		wrapper = mountEditor('')
+		for (const latex of ['\\cdots', '\\ldots', '\\vdots', '\\ddots']) {
+			await wrapper.setProps({ modelValue: latex })
+			await nextTick()
+
+			const dots = wrapper.find('.me-dots')
+			expect(dots.exists(), latex).toBe(true)
+			expect(dots.text(), latex).not.toBe('')
+
+			await resyncFromDom(wrapper)
+			expect(lastEmitted(wrapper)).toBe(latex)
+		}
+	})
+
+	it('四种点号字形与命令一一对应', async () => {
+		const cases: [string, string][] = [
+			['\\cdots', '⋯'],
+			['\\ldots', '…'],
+			['\\vdots', '⋮'],
+			['\\ddots', '⋱']
+		]
+		wrapper = mountEditor('')
+		for (const [latex, glyph] of cases) {
+			await wrapper.setProps({ modelValue: latex })
+			await nextTick()
+
+			const dots = wrapper.find('.me-dots')
+			expect((dots.element as HTMLElement).dataset.glyph, latex).toBe(glyph)
+			expect(dots.text(), latex).toBe(glyph)
+		}
+	})
+
+	it('\\ddots 不会被导数命令 \\ddot 误判，往返保持 \\ddots', async () => {
+		wrapper = mountEditor('a\\ddots b')
+		await nextTick()
+
+		expect(wrapper.find('.me-dots').exists()).toBe(true)
+		expect(wrapper.find('.me-deriv').exists()).toBe(false)
+
+		await resyncFromDom(wrapper)
+		expect(lastEmitted(wrapper)).toBe('a\\ddots b')
+	})
+
+	it('混合文本往返：a\\cdots b 结构保持，点号夹在文本之间', async () => {
+		wrapper = mountEditor('a\\cdots b')
+		await nextTick()
+
+		const editable = wrapper.find('.he-formula-editable')
+		expect(editable.text()).toContain('a')
+		expect(editable.text()).toContain('b')
+		expect(wrapper.findAll('.me-dots')).toHaveLength(1)
+
+		await resyncFromDom(wrapper)
+		expect(lastEmitted(wrapper)).toBe('a\\cdots b')
+	})
+
+	it('光标在矩阵首格时点对角省略号，插入后源码含 \\ddots', async () => {
+		wrapper = mountEditor('\\begin{matrix}&\\\\&\\end{matrix}')
+		placeCaret(cellSlot(wrapper, 0), 0)
+
+		await openMatrix(wrapper)
+		await pickCard(wrapper, 11)
+
+		const firstCell = wrapper.findAll('.me-matrix__cell')[0]!
+		expect(firstCell.find('.me-dots').exists()).toBe(true)
+		expect(lastEmitted(wrapper)).toBe('\\begin{matrix}\\ddots&\\\\&\\end{matrix}')
 	})
 })

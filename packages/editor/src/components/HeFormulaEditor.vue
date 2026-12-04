@@ -488,6 +488,16 @@
 							@pick="pickMatrixFormat(item)"
 						/>
 					</div>
+					<div class="he-tool-popover__section">{{ t('formula.matrix.dotsTitle') }}</div>
+					<div class="he-tool-popover__grid he-tool-popover__grid--quarters">
+						<ToolCard
+							v-for="item in matrixDots"
+							:key="item.id"
+							:title="t('formula.matrix.' + item.id)"
+							:html="item.preview"
+							@pick="pickMatrixDot(item)"
+						/>
+					</div>
 				</div>
 			</div>
 		</div>
@@ -571,6 +581,7 @@ import type {
 	FunctionFormat,
 	FunctionFormatId,
 	IntegralFormat,
+	MatrixDotFormat,
 	MatrixFormat,
 	OperatorFormat,
 	RootFormat,
@@ -606,6 +617,7 @@ import {
 	inverseHyperbolicFunctionFormats,
 	integralFormats,
 	limitLogFormats,
+	matrixDots,
 	matrixFormats,
 	operatorFormats,
 	otherFormats,
@@ -2766,6 +2778,15 @@ const pickMatrixFormat = (item: MatrixFormat) => {
 	if (first) focusSlot(getEdgeSlot(first, 'start'), true)
 }
 
+/** 插入矩阵省略号：解析成结构化点号节点插入当前光标，光标落在其后 */
+const pickMatrixDot = (item: MatrixDotFormat) => {
+	activeTool.value = null
+	const holder = document.createElement('span')
+	appendNodes(holder, parseLatex(item.latex))
+	insertNodesAtCaret(Array.from(holder.childNodes))
+	syncFromEditor()
+}
+
 /** 插入常用方括号公式：解析成结构化节点，填入后聚焦首个空槽（全部预填时聚焦堆栈首行） */
 const pickCommonBracket = (item: CommonBracketFormula) => {
 	activeTool.value = null
@@ -3675,6 +3696,12 @@ defineExpose({ focus, validate, clear })
 /* 矩阵里嵌套的结构逐层缩小 */
 .he-formula-editable :deep(.me-matrix .me-matrix) {
 	font-size: 0.9em;
+}
+
+/* 省略号点号：纯展示字形，两侧留一点与文字的间距 */
+.he-formula-editable :deep(.me-dots) {
+	display: inline-block;
+	margin: 0 1px;
 }
 
 /* 函数：函数名直立且不可编辑，参数槽可落光标 */

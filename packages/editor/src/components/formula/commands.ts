@@ -20,6 +20,18 @@ export const integralSignToCommand: Record<string, string> = Object.fromEntries(
 	integralCommands.map(({ command, sign }) => [sign, command])
 )
 
+/** 矩阵省略号命令：\cdots 中置横排 / \ldots 基线横排 / \vdots 竖排 / \ddots 斜排 */
+export const dotsCommands: { command: string; glyph: string }[] = [
+	{ command: '\\cdots', glyph: '⋯' },
+	{ command: '\\ldots', glyph: '…' },
+	{ command: '\\vdots', glyph: '⋮' },
+	{ command: '\\ddots', glyph: '⋱' }
+]
+/** 序列化反查：点号字形 → LaTeX 命令（与 dotsCommands 同源） */
+export const dotsGlyphToCommand: Record<string, string> = Object.fromEntries(
+	dotsCommands.map(({ command, glyph }) => [glyph, command])
+)
+
 /** 大型运算符命令最长优先匹配（∑ 求和 / ∏ 乘积 / ∐ 副积 / ⋃ 并集 / ⋂ 交集 / ⋁ 或运算 / ⋀ 与运算） */
 export const bigOpCommands: { command: string; sign: string }[] = [
 	{ command: '\\bigwedge', sign: '⋀' },

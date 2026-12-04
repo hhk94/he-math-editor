@@ -407,6 +407,18 @@ export const createFormulaRenderer = (t: Translate) => {
 		return matrix
 	}
 
+	/**
+	 * 创建省略号节点（矩阵续行点号 \cdots 等）：纯展示字形，无文本槽，
+	 * glyph 存 dataset 供序列化反查。
+	 */
+	const createDotsElement = (glyph: string): HTMLElement => {
+		const dots = document.createElement('span')
+		dots.className = 'me-dots'
+		dots.dataset.glyph = glyph
+		dots.textContent = glyph
+		return dots
+	}
+
 	/** 把解析结果挂到容器上；空内容补一个空文本槽，保证光标有落点 */
 	const appendNodes = (container: HTMLElement, nodes: ParsedNode[]) => {
 		if (!nodes.length) {
@@ -431,6 +443,8 @@ export const createFormulaRenderer = (t: Translate) => {
 				container.append(createStackElement(node.style, node.rows))
 			} else if (node.type === 'matrix') {
 				container.append(createMatrixElement(node.rows))
+			} else if (node.type === 'dots') {
+				container.append(createDotsElement(node.glyph))
 			} else if (node.type === 'func') {
 				container.append(createFunctionElement(node.name, node.argument, node.sub))
 			} else if (node.type === 'deriv') {
@@ -463,6 +477,7 @@ export const createFormulaRenderer = (t: Translate) => {
 		createBracketElement,
 		createStackElement,
 		createMatrixElement,
+		createDotsElement,
 		appendNodes,
 		renderInto
 	}

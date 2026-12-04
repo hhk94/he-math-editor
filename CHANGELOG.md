@@ -27,6 +27,8 @@
 - 括号弹层「事例和堆栈」板块调整：`\begin{cases}` 保持堆栈节点 `.me-stack` 渲染，两行堆栈 / 圆括号两行堆栈 / 圆括号组合数 / 尖括号组合数改由矩阵节点渲染（两行堆栈为 2×1 矩阵，圆括号 / 尖括号组合数为括号套 2×1 矩阵）；`HeFormulaEditor.bracket.test.ts` 相关断言同步迁移。
 - 新增矩阵单元测试 `HeFormulaEditor.matrix.test.ts`（22 例）：弹层 8 卡结构与预览框总数、8 种行列插入与序列化、`\begin{matrix}` 解析往返（标准四格 / 参差 / 括号内 / 复杂结构 / 嵌套环境）、跨格导航（← → ↑ ↓ 同行相邻、跨行同列与边界跳出）、删除（非边界跳格、首尾格整块删除）。
 - 可编辑区空文本槽显示虚线占位框：空槽渲染时挂 `me-text-slot--empty` 标记（`renderer.ts` 创建时按内容判定），编辑区样式以 `::before` 绘制与工具栏模板卡一致的虚线空框；新增 `refreshEmptySlotMarks` 在 `renderEditor` 与每次 `syncFromEditor` 后刷新标记，输入内容后隐藏、删空后恢复；新增 3 例单元测试（空编辑器开关、分式逐槽判定、矩阵空格标记）。
+- 矩阵弹层新增「点」板块 4 张省略号卡（四列网格）：中置 `\cdots`（⋯）/ 基线 `\ldots`（…）/ 竖直 `\vdots`（⋮）/ 对角 `\ddots`（⋱），卡片预览为放大字形，点击在当前光标槽位插入点号节点。中英文案同步（`formula.matrix.dotsTitle` 与 4 张卡标题）。
+- 可编辑区支持结构化矩阵省略号：解析 `\cdots` / `\ldots` / `\vdots` / `\ddots` 为纯展示点号节点 `.me-dots`（无文本槽，字形存 `data-glyph`），`isCommandAt` 词边界匹配保证 `\ddots` 不被 `\ddot` / `\dot` 误判；序列化按字形反查命令；点号可插入矩阵单元格内外任意光标处，与文本混排往返保持。`HeFormulaEditor.matrix.test.ts` 扩充至 28 例（弹层 12 卡双板块、点号插入 / 解析往返 / 字形映射 / `\ddots` 词边界 / 混合文本往返 / 单元格内插入）。
 
 ### 变更
 

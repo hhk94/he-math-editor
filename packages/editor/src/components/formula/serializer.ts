@@ -11,7 +11,7 @@ import type {
 	FunctionFormatId,
 	StackStyle
 } from '../toolbar/catalog'
-import { bigOpSignToCommand, functionCommandById, integralSignToCommand } from './commands'
+import { bigOpSignToCommand, dotsGlyphToCommand, functionCommandById, integralSignToCommand } from './commands'
 import { getBracketContents, getMatrixCells, getStackRows, readSlotText } from './dom'
 
 /** DOM → LaTeX：与 `parseLatex` / `renderInto` 互逆，空参数花括号始终保留 */
@@ -107,6 +107,9 @@ export const serializeNodes = (container: HTMLElement): string => {
 						.join('&')
 				)
 			result += `\\begin{matrix}${rows.join('\\\\')}\\end{matrix}`
+			hasContent = true
+		} else if (child.classList.contains('me-dots')) {
+			result += dotsGlyphToCommand[child.dataset.glyph ?? '⋯'] ?? '\\cdots'
 			hasContent = true
 		} else if (child.classList.contains('me-func')) {
 			const name = (child.dataset.func ?? 'sin') as FunctionFormatId

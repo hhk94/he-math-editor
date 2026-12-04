@@ -169,6 +169,10 @@ export type CommonBracketFormula = {
 export type MatrixFormatId = 'm1x2' | 'm2x1' | 'm1x3' | 'm3x1' | 'm2x2' | 'm2x3' | 'm3x2' | 'm3x3'
 export type MatrixFormat = { id: MatrixFormatId; preview: string; rows: number; cols: number }
 
+/** 矩阵省略号：\cdots 中置 / \ldots 基线 / \vdots 竖排 / \ddots 斜排 */
+export type MatrixDotId = 'cdots' | 'ldots' | 'vdots' | 'ddots'
+export type MatrixDotFormat = { id: MatrixDotId; latex: string; glyph: string; preview: string }
+
 export type FunctionFormatId =
 	| 'sin'
 	| 'cos'

@@ -284,6 +284,15 @@ const emit = defineEmits<{ (e: 'pick'): void }>()
 	opacity: 0.45;
 }
 
+/* 省略号卡片预览：单个点号字形居中展示 */
+.he-tool-card__preview :deep(.dots-preview) {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	font-size: 1.5em;
+	line-height: 1;
+}
+
 .he-tool-card {
 	height: 68px;
 	display: flex;
