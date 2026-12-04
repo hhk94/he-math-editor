@@ -181,6 +181,10 @@ export type MatrixIdentityFormat = { id: MatrixIdentityId; latex: string; previe
 export type MatrixBracketId = 'parenMatrix' | 'bracketMatrix' | 'braceMatrix' | 'parallelMatrix'
 export type MatrixBracketFormat = { id: MatrixBracketId; latex: string; preview: string }
 
+/** 稀疏矩阵卡：\left...\right 定界符（圆 / 方）包裹带省略号的 3×3 空矩阵 */
+export type MatrixSparseId = 'parenSparse' | 'bracketSparse'
+export type MatrixSparseFormat = { id: MatrixSparseId; latex: string; preview: string }
+
 export type FunctionFormatId =
 	| 'sin'
 	| 'cos'

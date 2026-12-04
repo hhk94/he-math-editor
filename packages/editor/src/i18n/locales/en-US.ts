@@ -296,7 +296,10 @@ export default {
 			parenMatrix: 'Parentheses matrix',
 			bracketMatrix: 'Square bracket matrix',
 			braceMatrix: 'Curly brace matrix',
-			parallelMatrix: 'Double bar matrix'
+			parallelMatrix: 'Double bar matrix',
+			sparseTitle: 'Sparse matrix',
+			parenSparse: 'Parentheses sparse matrix',
+			bracketSparse: 'Square bracket sparse matrix'
 		},
 		latexSource: 'LaTeX source',
 		editable: 'Editable formula',

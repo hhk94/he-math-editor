@@ -101,7 +101,7 @@ afterEach(() => {
 // ============ 弹层 ============
 
 describe('矩阵弹层', () => {
-	it('点击工具栏按钮打开弹层，标题为矩阵，「空矩阵」「点」「单位矩阵」「括号矩阵」四个板块共 20 张卡', async () => {
+	it('点击工具栏按钮打开弹层，标题为矩阵，「空矩阵」「点」「单位矩阵」「括号矩阵」「稀疏矩阵」五个板块共 22 张卡', async () => {
 		wrapper = mountEditor()
 		await openMatrix(wrapper)
 
@@ -112,12 +112,13 @@ describe('矩阵弹层', () => {
 			'空矩阵',
 			'点',
 			'单位矩阵',
-			'括号矩阵'
+			'括号矩阵',
+			'稀疏矩阵'
 		])
-		expect(dialog.findAll('.he-tool-card')).toHaveLength(20)
+		expect(dialog.findAll('.he-tool-card')).toHaveLength(22)
 	})
 
-	it('空矩阵 8 卡按 1×2 到 3×3 排列，预览框总数与行列数一致；「点」板块 4 卡为省略号字形；「单位矩阵」板块 4 卡预填数字；「括号矩阵」板块 4 卡定界符包 2×2', async () => {
+	it('空矩阵 8 卡按 1×2 到 3×3 排列，预览框总数与行列数一致；「点」板块 4 卡为省略号字形；「单位矩阵」板块 4 卡预填数字；「括号矩阵」板块 4 卡定界符包 2×2；「稀疏矩阵」板块 2 卡定界符包省略号网格', async () => {
 		wrapper = mountEditor()
 		await openMatrix(wrapper)
 
@@ -133,7 +134,7 @@ describe('矩阵弹层', () => {
 			'3×3 矩阵'
 		])
 		const boxes = wrapper.findAll('.matrix-preview__box')
-		expect(boxes).toHaveLength(2 + 2 + 3 + 3 + 4 + 6 + 6 + 9 + 4 * 4)
+		expect(boxes).toHaveLength(2 + 2 + 3 + 3 + 4 + 6 + 6 + 9 + 4 * 4 + 2 * 4)
 		expect(cards.slice(8, 12).map((card) => card.attributes('title'))).toEqual([
 			'中置省略号',
 			'基线省略号',
@@ -141,7 +142,11 @@ describe('矩阵弹层', () => {
 			'对角省略号'
 		])
 		const glyphs = wrapper.findAll('.dots-preview').map((el) => el.text())
-		expect(glyphs).toEqual(['⋯', '…', '⋮', '⋱'])
+		expect(glyphs).toEqual([
+			'⋯', '…', '⋮', '⋱',
+			'⋯', '⋮', '⋱', '⋮', '⋯',
+			'⋯', '⋮', '⋱', '⋮', '⋯'
+		])
 		expect(cards.slice(12, 16).map((card) => card.attributes('title'))).toEqual([
 			'2×2 单位矩阵',
 			'2×2 对角矩阵',
@@ -155,14 +160,18 @@ describe('矩阵弹层', () => {
 			'1', '0', '0', '0', '1', '0', '0', '0', '1',
 			'', '', '1', '', '1', '', '1', '', ''
 		])
-		expect(cards.slice(16).map((card) => card.attributes('title'))).toEqual([
+		expect(cards.slice(16, 20).map((card) => card.attributes('title'))).toEqual([
 			'圆括号矩阵',
 			'方括号矩阵',
 			'花括号矩阵',
 			'双竖线矩阵'
 		])
 		const delims = wrapper.findAll('.bracket-preview__delim').map((el) => el.text())
-		expect(delims).toEqual(['(', ')', '[', ']', '{', '}', '‖', '‖'])
+		expect(delims).toEqual(['(', ')', '[', ']', '{', '}', '‖', '‖', '(', ')', '[', ']'])
+		expect(cards.slice(20).map((card) => card.attributes('title'))).toEqual([
+			'圆括号稀疏矩阵',
+			'方括号稀疏矩阵'
+		])
 	})
 })
 
@@ -482,6 +491,41 @@ describe('矩阵弹层的「括号矩阵」板块', () => {
 			[17, '\\left[\\begin{matrix}&\\\\&\\end{matrix}\\right]'],
 			[18, '\\left\\{\\begin{matrix}&\\\\&\\end{matrix}\\right\\}'],
 			[19, '\\left\\|\\begin{matrix}&\\\\&\\end{matrix}\\right\\|']
+		]
+		for (const [index, latex] of cases) {
+			wrapper?.unmount()
+			wrapper = mountEditor()
+			await openMatrix(wrapper)
+			await pickCard(wrapper, index)
+
+			expect(wrapper.find('.me-matrix').exists(), latex).toBe(true)
+			await resyncFromDom(wrapper)
+			expect(lastEmitted(wrapper), latex).toBe(latex)
+		}
+	})
+})
+
+// ============ 弹层的「稀疏矩阵」板块 ============
+
+describe('矩阵弹层的「稀疏矩阵」板块', () => {
+	it('点击圆括号稀疏矩阵卡插入 \\left(...) 包裹的 3×3 省略号矩阵并聚焦左上角', async () => {
+		wrapper = mountEditor()
+		await openMatrix(wrapper)
+		await pickCard(wrapper, 20)
+
+		expect(wrapper.find('.me-bracket').exists()).toBe(true)
+		expect(wrapper.findAll('.me-matrix__cell')).toHaveLength(9)
+		expect(wrapper.findAll('.me-matrix .me-dots')).toHaveLength(5)
+		expect(selectionIn('.me-matrix__cell')).toBe(true)
+		expect(lastEmitted(wrapper)).toBe(
+			'\\left(\\begin{matrix}&\\cdots&\\\\\\vdots&\\ddots&\\vdots\\\\&\\cdots&\\end{matrix}\\right)'
+		)
+	})
+
+	it('两种定界符稀疏矩阵卡插入后源码往返原样', async () => {
+		const cases: [number, string][] = [
+			[20, '\\left(\\begin{matrix}&\\cdots&\\\\\\vdots&\\ddots&\\vdots\\\\&\\cdots&\\end{matrix}\\right)'],
+			[21, '\\left[\\begin{matrix}&\\cdots&\\\\\\vdots&\\ddots&\\vdots\\\\&\\cdots&\\end{matrix}\\right]']
 		]
 		for (const [index, latex] of cases) {
 			wrapper?.unmount()
