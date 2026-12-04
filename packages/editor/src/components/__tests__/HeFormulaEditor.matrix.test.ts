@@ -101,18 +101,22 @@ afterEach(() => {
 // ============ 弹层 ============
 
 describe('矩阵弹层', () => {
-	it('点击工具栏按钮打开弹层，标题为矩阵，「空矩阵」「点」两个板块共 12 张卡', async () => {
+	it('点击工具栏按钮打开弹层，标题为矩阵，「空矩阵」「点」「单位矩阵」三个板块共 16 张卡', async () => {
 		wrapper = mountEditor()
 		await openMatrix(wrapper)
 
 		const dialog = wrapper.find('[role="dialog"]')
 		expect(dialog.exists()).toBe(true)
 		expect(dialog.attributes('aria-label')).toBe('矩阵')
-		expect(dialog.findAll('.he-tool-popover__section').map((el) => el.text())).toEqual(['空矩阵', '点'])
-		expect(dialog.findAll('.he-tool-card')).toHaveLength(12)
+		expect(dialog.findAll('.he-tool-popover__section').map((el) => el.text())).toEqual([
+			'空矩阵',
+			'点',
+			'单位矩阵'
+		])
+		expect(dialog.findAll('.he-tool-card')).toHaveLength(16)
 	})
 
-	it('空矩阵 8 卡按 1×2 到 3×3 排列，预览框总数与行列数一致；「点」板块 4 卡为省略号字形', async () => {
+	it('空矩阵 8 卡按 1×2 到 3×3 排列，预览框总数与行列数一致；「点」板块 4 卡为省略号字形；「单位矩阵」板块 4 卡预填数字', async () => {
 		wrapper = mountEditor()
 		await openMatrix(wrapper)
 
@@ -129,7 +133,7 @@ describe('矩阵弹层', () => {
 		])
 		const boxes = wrapper.findAll('.matrix-preview__box')
 		expect(boxes).toHaveLength(2 + 2 + 3 + 3 + 4 + 6 + 6 + 9)
-		expect(cards.slice(8).map((card) => card.attributes('title'))).toEqual([
+		expect(cards.slice(8, 12).map((card) => card.attributes('title'))).toEqual([
 			'中置省略号',
 			'基线省略号',
 			'竖直省略号',
@@ -137,6 +141,19 @@ describe('矩阵弹层', () => {
 		])
 		const glyphs = wrapper.findAll('.dots-preview').map((el) => el.text())
 		expect(glyphs).toEqual(['⋯', '…', '⋮', '⋱'])
+		expect(cards.slice(12).map((card) => card.attributes('title'))).toEqual([
+			'2×2 单位矩阵',
+			'2×2 对角矩阵',
+			'3×3 单位矩阵',
+			'3×3 反对角矩阵'
+		])
+		const cells = wrapper.findAll('.matrix-preview__cell').map((el) => el.text())
+		expect(cells).toEqual([
+			'1', '0', '0', '1',
+			'1', '', '', '1',
+			'1', '0', '0', '0', '1', '0', '0', '0', '1',
+			'', '', '1', '', '1', '', '1', '', ''
+		])
 	})
 })
 
@@ -381,5 +398,57 @@ describe('矩阵弹层的「点」板块', () => {
 		const firstCell = wrapper.findAll('.me-matrix__cell')[0]!
 		expect(firstCell.find('.me-dots').exists()).toBe(true)
 		expect(lastEmitted(wrapper)).toBe('\\begin{matrix}\\ddots&\\\\&\\end{matrix}')
+	})
+})
+
+// ============ 弹层的「单位矩阵」板块 ============
+
+describe('矩阵弹层的「单位矩阵」板块', () => {
+	it('点击 2×2 单位矩阵卡插入四格矩阵并聚焦左上角，序列化原样', async () => {
+		wrapper = mountEditor()
+		await openMatrix(wrapper)
+		await pickCard(wrapper, 12)
+
+		const cells = wrapper.findAll('.me-matrix__cell')
+		expect(cells).toHaveLength(4)
+		expect(cells.map((cell) => cell.text())).toEqual(['1', '0', '0', '1'])
+		expect(selectionIn('.me-matrix__cell')).toBe(true)
+		expect(lastEmitted(wrapper)).toBe('\\begin{matrix}1&0\\\\0&1\\end{matrix}')
+	})
+
+	it('三张预填卡插入 3×3 及对角 / 反对角矩阵，空单元格保留分隔符并往返原样', async () => {
+		const cases: [number, number, string][] = [
+			[13, 3, '\\begin{matrix}1\\\\&1\\end{matrix}'],
+			[14, 9, '\\begin{matrix}1&0&0\\\\0&1&0\\\\0&0&1\\end{matrix}'],
+			[15, 9, '\\begin{matrix}&&1\\\\&1&\\\\1&&\\end{matrix}']
+		]
+		for (const [index, cellCount, latex] of cases) {
+			wrapper?.unmount()
+			wrapper = mountEditor()
+			await openMatrix(wrapper)
+			await pickCard(wrapper, index)
+
+			expect(wrapper.findAll('.me-matrix__cell'), latex).toHaveLength(cellCount)
+			await resyncFromDom(wrapper)
+			expect(lastEmitted(wrapper), latex).toBe(latex)
+		}
+	})
+
+	it('四种单位矩阵 LaTeX 直接解析并原样往返', async () => {
+		const latexts = [
+			'\\begin{matrix}1&0\\\\0&1\\end{matrix}',
+			'\\begin{matrix}1\\\\&1\\end{matrix}',
+			'\\begin{matrix}1&0&0\\\\0&1&0\\\\0&0&1\\end{matrix}',
+			'\\begin{matrix}&&1\\\\&1&\\\\1&&\\end{matrix}'
+		]
+		wrapper = mountEditor('')
+		for (const latex of latexts) {
+			await wrapper.setProps({ modelValue: latex })
+			await nextTick()
+
+			expect(wrapper.find('.me-matrix').exists(), latex).toBe(true)
+			await resyncFromDom(wrapper)
+			expect(lastEmitted(wrapper), latex).toBe(latex)
+		}
 	})
 })

@@ -286,7 +286,12 @@ export default {
 			cdots: '中置省略号',
 			ldots: '基线省略号',
 			vdots: '竖直省略号',
-			ddots: '对角省略号'
+			ddots: '对角省略号',
+			identityTitle: '单位矩阵',
+			identity2: '2×2 单位矩阵',
+			diag2: '2×2 对角矩阵',
+			identity3: '3×3 单位矩阵',
+			antiDiag3: '3×3 反对角矩阵'
 		},
 		latexSource: 'LaTeX 原文',
 		editable: '可编辑公式',

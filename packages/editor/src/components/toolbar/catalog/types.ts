@@ -173,6 +173,10 @@ export type MatrixFormat = { id: MatrixFormatId; preview: string; rows: number; 
 export type MatrixDotId = 'cdots' | 'ldots' | 'vdots' | 'ddots'
 export type MatrixDotFormat = { id: MatrixDotId; latex: string; glyph: string; preview: string }
 
+/** 单位矩阵卡：预填的 2×2 / 3×3 单位矩阵与对角 / 反对角矩阵（空格保留分隔符） */
+export type MatrixIdentityId = 'identity2' | 'diag2' | 'identity3' | 'antiDiag3'
+export type MatrixIdentityFormat = { id: MatrixIdentityId; latex: string; preview: string }
+
 export type FunctionFormatId =
 	| 'sin'
 	| 'cos'

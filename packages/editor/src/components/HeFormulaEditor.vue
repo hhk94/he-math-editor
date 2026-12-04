@@ -498,6 +498,17 @@
 							@pick="pickMatrixDot(item)"
 						/>
 					</div>
+					<div class="he-tool-popover__section">{{ t('formula.matrix.identityTitle') }}</div>
+					<div class="he-tool-popover__grid he-tool-popover__grid--quarters">
+						<ToolCard
+							v-for="item in matrixIdentities"
+							:key="item.id"
+							:title="t('formula.matrix.' + item.id)"
+							:html="item.preview"
+							:tall="true"
+							@pick="pickMatrixIdentity(item)"
+						/>
+					</div>
 				</div>
 			</div>
 		</div>
@@ -583,6 +594,7 @@ import type {
 	IntegralFormat,
 	MatrixDotFormat,
 	MatrixFormat,
+	MatrixIdentityFormat,
 	OperatorFormat,
 	RootFormat,
 	ScriptFormat,
@@ -618,6 +630,7 @@ import {
 	integralFormats,
 	limitLogFormats,
 	matrixDots,
+	matrixIdentities,
 	matrixFormats,
 	operatorFormats,
 	otherFormats,
@@ -2785,6 +2798,18 @@ const pickMatrixDot = (item: MatrixDotFormat) => {
 	appendNodes(holder, parseLatex(item.latex))
 	insertNodesAtCaret(Array.from(holder.childNodes))
 	syncFromEditor()
+}
+
+/** 插入预填单位矩阵：解析成结构化矩阵节点插入，光标落在左上角单元格 */
+const pickMatrixIdentity = (item: MatrixIdentityFormat) => {
+	activeTool.value = null
+	const holder = document.createElement('span')
+	appendNodes(holder, parseLatex(item.latex))
+	const matrix = holder.querySelector('.me-matrix') as HTMLElement | null
+	insertNodesAtCaret(Array.from(holder.childNodes))
+	syncFromEditor()
+	const first = matrix ? getMatrixCells(matrix)[0] : null
+	if (first) focusSlot(getEdgeSlot(first, 'start'), true)
 }
 
 /** 插入常用方括号公式：解析成结构化节点，填入后聚焦首个空槽（全部预填时聚焦堆栈首行） */
