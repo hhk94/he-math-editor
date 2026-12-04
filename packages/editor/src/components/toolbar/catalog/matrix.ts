@@ -1,4 +1,10 @@
-import type { MatrixBracketFormat, MatrixDotFormat, MatrixFormat, MatrixIdentityFormat } from './types'
+import type {
+	MatrixBracketFormat,
+	MatrixDotFormat,
+	MatrixFormat,
+	MatrixIdentityFormat,
+	MatrixSparseFormat
+} from './types'
 
 /** 生成矩阵预览：rows×cols 虚线空框网格，仅用于工具栏弹窗 */
 export const matrixPreview = (rows: number, cols: number) => {
@@ -103,5 +109,38 @@ export const matrixBracketFormats: MatrixBracketFormat[] = [
 		id: 'parallelMatrix',
 		latex: '\\left\\|\\begin{matrix}&\\\\&\\end{matrix}\\right\\|',
 		preview: matrixBracketPreview('‖', '‖')
+	}
+]
+
+/** 生成稀疏矩阵预览：定界符包裹 3×3 网格（四角空框，上下 ⋯、左右 ⋮、中心 ⋱），仅用于工具栏弹窗 */
+export const matrixSparsePreview = (left: string, right: string) => {
+	const cells = [
+		'<span class="matrix-preview__box"></span>',
+		'<span class="dots-preview">⋯</span>',
+		'<span class="matrix-preview__box"></span>',
+		'<span class="dots-preview">⋮</span>',
+		'<span class="dots-preview">⋱</span>',
+		'<span class="dots-preview">⋮</span>',
+		'<span class="matrix-preview__box"></span>',
+		'<span class="dots-preview">⋯</span>',
+		'<span class="matrix-preview__box"></span>'
+	].join('')
+	return `<span class="bracket-preview"><span class="bracket-preview__delim">${left}</span><span class="matrix-preview"><span class="matrix-preview__grid" style="grid-template-columns: repeat(3, minmax(1.1em, auto)); grid-template-rows: repeat(3, minmax(1.2em, auto))">${cells}</span></span><span class="bracket-preview__delim">${right}</span></span>`
+}
+
+/** 稀疏矩阵矩阵体：四角空格，上下 ⋯、左右 ⋮、中心 ⋱ */
+const sparseMatrixBody = '&\\cdots&\\\\\\vdots&\\ddots&\\vdots\\\\&\\cdots&'
+
+/** 「稀疏矩阵」板块 2 张卡：圆 / 方定界符包裹带省略号的 3×3 空矩阵 */
+export const matrixSparseFormats: MatrixSparseFormat[] = [
+	{
+		id: 'parenSparse',
+		latex: `\\left(\\begin{matrix}${sparseMatrixBody}\\end{matrix}\\right)`,
+		preview: matrixSparsePreview('(', ')')
+	},
+	{
+		id: 'bracketSparse',
+		latex: `\\left[\\begin{matrix}${sparseMatrixBody}\\end{matrix}\\right]`,
+		preview: matrixSparsePreview('[', ']')
 	}
 ]

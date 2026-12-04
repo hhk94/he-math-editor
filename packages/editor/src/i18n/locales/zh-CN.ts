@@ -296,7 +296,10 @@ export default {
 			parenMatrix: '圆括号矩阵',
 			bracketMatrix: '方括号矩阵',
 			braceMatrix: '花括号矩阵',
-			parallelMatrix: '双竖线矩阵'
+			parallelMatrix: '双竖线矩阵',
+			sparseTitle: '稀疏矩阵',
+			parenSparse: '圆括号稀疏矩阵',
+			bracketSparse: '方括号稀疏矩阵'
 		},
 		latexSource: 'LaTeX 原文',
 		editable: '可编辑公式',
