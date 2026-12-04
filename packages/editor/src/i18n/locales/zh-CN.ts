@@ -281,7 +281,12 @@ export default {
 			m2x2: '2×2 矩阵',
 			m2x3: '2×3 矩阵',
 			m3x2: '3×2 矩阵',
-			m3x3: '3×3 矩阵'
+			m3x3: '3×3 矩阵',
+			dotsTitle: '点',
+			cdots: '中置省略号',
+			ldots: '基线省略号',
+			vdots: '竖直省略号',
+			ddots: '对角省略号'
 		},
 		latexSource: 'LaTeX 原文',
 		editable: '可编辑公式',

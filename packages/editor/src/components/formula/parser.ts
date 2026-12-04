@@ -9,6 +9,7 @@ import { bracketFormatByDelims } from '../toolbar/catalog'
 import {
 	bigOpCommands,
 	derivCommands,
+	dotsCommands,
 	fractionCommands,
 	functionCommands,
 	integralCommands
@@ -534,6 +535,16 @@ const readMatrix = (source: string, start: number): { rows: string[][]; end: num
 }
 
 /**
+ * 解析矩阵省略号：\cdots \ldots \vdots \ddots → 结构化点号节点。
+ * isCommandAt 词边界保证 \ddots 不会被 \ddot / \dot 误判，后跟字母时不匹配。
+ */
+const readDots = (source: string, start: number): { glyph: string; end: number } | null => {
+	const matched = dotsCommands.find(({ command }) => isCommandAt(source, start, command))
+	if (!matched) return null
+	return { glyph: matched.glyph, end: start + matched.command.length }
+}
+
+/**
  * 解析 `\left ... \right` 括号：先按深度找到配对的 `\right`，再用 (left, right)
  * 精确匹配 12 种模板；匹配失败返回 null，交给主循环按普通文本处理。
  * 内容里的 `\middle|` 会把内容切成多段（带分隔符的括号），单段时按普通括号处理。
@@ -763,6 +774,13 @@ export const parseLatex = (source: string): ParsedNode[] => {
 				rows: matrixNode.rows.map((row) => row.map((cell) => parseLatex(cell)))
 			})
 			i = matrixNode.end
+			continue
+		}
+		const dotsNode = readDots(source, i)
+		if (dotsNode) {
+			flush()
+			nodes.push({ type: 'dots', glyph: dotsNode.glyph })
+			i = dotsNode.end
 			continue
 		}
 		const matched = fractionCommands.find(({ command }) => source.startsWith(command, i))

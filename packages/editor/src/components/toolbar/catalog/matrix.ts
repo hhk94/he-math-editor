@@ -1,4 +1,4 @@
-import type { MatrixFormat } from './types'
+import type { MatrixDotFormat, MatrixFormat } from './types'
 
 /** 生成矩阵预览：rows×cols 虚线空框网格，仅用于工具栏弹窗 */
 export const matrixPreview = (rows: number, cols: number) => {
@@ -16,4 +16,15 @@ export const matrixFormats: MatrixFormat[] = [
 	{ id: 'm2x3', preview: matrixPreview(2, 3), rows: 2, cols: 3 },
 	{ id: 'm3x2', preview: matrixPreview(3, 2), rows: 3, cols: 2 },
 	{ id: 'm3x3', preview: matrixPreview(3, 3), rows: 3, cols: 3 }
+]
+
+/** 生成省略号预览：单个点号字形，仅用于工具栏弹窗 */
+export const matrixDotPreview = (glyph: string) => `<span class="dots-preview">${glyph}</span>`
+
+/** 「点」板块 4 张卡：横排（中置 / 基线）、竖排、斜排 */
+export const matrixDots: MatrixDotFormat[] = [
+	{ id: 'cdots', latex: '\\cdots', glyph: '⋯', preview: matrixDotPreview('⋯') },
+	{ id: 'ldots', latex: '\\ldots', glyph: '…', preview: matrixDotPreview('…') },
+	{ id: 'vdots', latex: '\\vdots', glyph: '⋮', preview: matrixDotPreview('⋮') },
+	{ id: 'ddots', latex: '\\ddots', glyph: '⋱', preview: matrixDotPreview('⋱') }
 ]

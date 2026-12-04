@@ -281,7 +281,12 @@ export default {
 			m2x2: '2×2 matrix',
 			m2x3: '2×3 matrix',
 			m3x2: '3×2 matrix',
-			m3x3: '3×3 matrix'
+			m3x3: '3×3 matrix',
+			dotsTitle: 'Dots',
+			cdots: 'Centered dots',
+			ldots: 'Baseline dots',
+			vdots: 'Vertical dots',
+			ddots: 'Diagonal dots'
 		},
 		latexSource: 'LaTeX source',
 		editable: 'Editable formula',
