@@ -177,6 +177,10 @@ export type MatrixDotFormat = { id: MatrixDotId; latex: string; glyph: string; p
 export type MatrixIdentityId = 'identity2' | 'diag2' | 'identity3' | 'antiDiag3'
 export type MatrixIdentityFormat = { id: MatrixIdentityId; latex: string; preview: string }
 
+/** 括号矩阵卡：\left...\right 定界符（圆 / 方 / 花 / 双竖线）包裹 2×2 空矩阵 */
+export type MatrixBracketId = 'parenMatrix' | 'bracketMatrix' | 'braceMatrix' | 'parallelMatrix'
+export type MatrixBracketFormat = { id: MatrixBracketId; latex: string; preview: string }
+
 export type FunctionFormatId =
 	| 'sin'
 	| 'cos'

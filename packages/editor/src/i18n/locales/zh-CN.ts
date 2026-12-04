@@ -291,7 +291,12 @@ export default {
 			identity2: '2×2 单位矩阵',
 			diag2: '2×2 对角矩阵',
 			identity3: '3×3 单位矩阵',
-			antiDiag3: '3×3 反对角矩阵'
+			antiDiag3: '3×3 反对角矩阵',
+			bracketTitle: '括号矩阵',
+			parenMatrix: '圆括号矩阵',
+			bracketMatrix: '方括号矩阵',
+			braceMatrix: '花括号矩阵',
+			parallelMatrix: '双竖线矩阵'
 		},
 		latexSource: 'LaTeX 原文',
 		editable: '可编辑公式',

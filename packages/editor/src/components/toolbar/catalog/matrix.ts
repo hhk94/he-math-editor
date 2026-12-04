@@ -1,4 +1,4 @@
-import type { MatrixDotFormat, MatrixFormat, MatrixIdentityFormat } from './types'
+import type { MatrixBracketFormat, MatrixDotFormat, MatrixFormat, MatrixIdentityFormat } from './types'
 
 /** 生成矩阵预览：rows×cols 虚线空框网格，仅用于工具栏弹窗 */
 export const matrixPreview = (rows: number, cols: number) => {
@@ -75,5 +75,33 @@ export const matrixIdentities: MatrixIdentityFormat[] = [
 			[null, '1', null],
 			['1', null, null]
 		])
+	}
+]
+
+/** 生成括号矩阵预览：左右定界符包裹 2×2 虚线空框网格，仅用于工具栏弹窗 */
+export const matrixBracketPreview = (left: string, right: string) =>
+	`<span class="bracket-preview"><span class="bracket-preview__delim">${left}</span>${matrixPreview(2, 2)}<span class="bracket-preview__delim">${right}</span></span>`
+
+/** 「括号矩阵」板块 4 张卡：四种 \left...\right 定界符包裹 2×2 空矩阵 */
+export const matrixBracketFormats: MatrixBracketFormat[] = [
+	{
+		id: 'parenMatrix',
+		latex: '\\left(\\begin{matrix}&\\\\&\\end{matrix}\\right)',
+		preview: matrixBracketPreview('(', ')')
+	},
+	{
+		id: 'bracketMatrix',
+		latex: '\\left[\\begin{matrix}&\\\\&\\end{matrix}\\right]',
+		preview: matrixBracketPreview('[', ']')
+	},
+	{
+		id: 'braceMatrix',
+		latex: '\\left\\{\\begin{matrix}&\\\\&\\end{matrix}\\right\\}',
+		preview: matrixBracketPreview('{', '}')
+	},
+	{
+		id: 'parallelMatrix',
+		latex: '\\left\\|\\begin{matrix}&\\\\&\\end{matrix}\\right\\|',
+		preview: matrixBracketPreview('‖', '‖')
 	}
 ]
