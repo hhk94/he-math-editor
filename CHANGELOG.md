@@ -30,6 +30,7 @@
 - 矩阵弹层新增「点」板块 4 张省略号卡（四列网格）：中置 `\cdots`（⋯）/ 基线 `\ldots`（…）/ 竖直 `\vdots`（⋮）/ 对角 `\ddots`（⋱），卡片预览为放大字形，点击在当前光标槽位插入点号节点。中英文案同步（`formula.matrix.dotsTitle` 与 4 张卡标题）。
 - 可编辑区支持结构化矩阵省略号：解析 `\cdots` / `\ldots` / `\vdots` / `\ddots` 为纯展示点号节点 `.me-dots`（无文本槽，字形存 `data-glyph`），`isCommandAt` 词边界匹配保证 `\ddots` 不被 `\ddot` / `\dot` 误判；序列化按字形反查命令；点号可插入矩阵单元格内外任意光标处，与文本混排往返保持。`HeFormulaEditor.matrix.test.ts` 扩充至 28 例（弹层 12 卡双板块、点号插入 / 解析往返 / 字形映射 / `\ddots` 词边界 / 混合文本往返 / 单元格内插入）。
 - 矩阵弹层新增「单位矩阵」板块 4 张预填卡（四列网格）：2×2 单位矩阵 `\begin{matrix}1&0\\0&1\end{matrix}`、2×2 对角矩阵 `\begin{matrix}1\\&1\end{matrix}`、3×3 单位矩阵 `\begin{matrix}1&0&0\\0&1&0\\0&0&1\end{matrix}`、3×3 反对角矩阵 `\begin{matrix}&&1\\&1&\\1&&\end{matrix}`；卡片预览为虚线网格内预填数字（空位留白），点击解析插入结构化矩阵节点并聚焦左上角单元格，对角 / 反对角的空单元格与空矩阵一致可编辑且保留分隔符原样往返。中英文案同步（`formula.matrix.identityTitle` 与 4 张卡标题）。`HeFormulaEditor.matrix.test.ts` 扩充至 31 例（弹层 16 卡三板块、4 卡插入与光标落点、空格分隔符往返、四种 LaTeX 直接解析往返）。
+- 矩阵弹层新增「括号矩阵」板块 4 张定界符卡（四列网格）：圆括号 / 方括号 / 花括号 / 双竖线 `\left...\right` 包裹 2×2 空矩阵（pmatrix / bmatrix / Bmatrix / Vmatrix 等价结构）；卡片预览为定界符 + 虚线空框网格（复用 `.bracket-preview` 定界符样式），点击插入 `.me-bracket` + `.me-matrix` 结构并聚焦内部矩阵左上角单元格，四种源码往返原样。中英文案同步（`formula.matrix.bracketTitle` 与 4 张卡标题）。`HeFormulaEditor.matrix.test.ts` 扩充至 33 例（弹层 20 卡四板块 + 定界符预览、圆括号卡插入与光标落点、四种定界符往返）。
 
 ### 变更
 

@@ -291,7 +291,12 @@ export default {
 			identity2: '2×2 identity matrix',
 			diag2: '2×2 diagonal matrix',
 			identity3: '3×3 identity matrix',
-			antiDiag3: '3×3 anti-diagonal matrix'
+			antiDiag3: '3×3 anti-diagonal matrix',
+			bracketTitle: 'Bracketed matrix',
+			parenMatrix: 'Parentheses matrix',
+			bracketMatrix: 'Square bracket matrix',
+			braceMatrix: 'Curly brace matrix',
+			parallelMatrix: 'Double bar matrix'
 		},
 		latexSource: 'LaTeX source',
 		editable: 'Editable formula',

@@ -509,6 +509,17 @@
 							@pick="pickMatrixIdentity(item)"
 						/>
 					</div>
+					<div class="he-tool-popover__section">{{ t('formula.matrix.bracketTitle') }}</div>
+					<div class="he-tool-popover__grid he-tool-popover__grid--quarters">
+						<ToolCard
+							v-for="item in matrixBracketFormats"
+							:key="item.id"
+							:title="t('formula.matrix.' + item.id)"
+							:html="item.preview"
+							:tall="true"
+							@pick="pickMatrixBracket(item)"
+						/>
+					</div>
 				</div>
 			</div>
 		</div>
@@ -592,6 +603,7 @@ import type {
 	FunctionFormat,
 	FunctionFormatId,
 	IntegralFormat,
+	MatrixBracketFormat,
 	MatrixDotFormat,
 	MatrixFormat,
 	MatrixIdentityFormat,
@@ -629,6 +641,7 @@ import {
 	inverseHyperbolicFunctionFormats,
 	integralFormats,
 	limitLogFormats,
+	matrixBracketFormats,
 	matrixDots,
 	matrixIdentities,
 	matrixFormats,
@@ -2802,6 +2815,18 @@ const pickMatrixDot = (item: MatrixDotFormat) => {
 
 /** 插入预填单位矩阵：解析成结构化矩阵节点插入，光标落在左上角单元格 */
 const pickMatrixIdentity = (item: MatrixIdentityFormat) => {
+	activeTool.value = null
+	const holder = document.createElement('span')
+	appendNodes(holder, parseLatex(item.latex))
+	const matrix = holder.querySelector('.me-matrix') as HTMLElement | null
+	insertNodesAtCaret(Array.from(holder.childNodes))
+	syncFromEditor()
+	const first = matrix ? getMatrixCells(matrix)[0] : null
+	if (first) focusSlot(getEdgeSlot(first, 'start'), true)
+}
+
+/** 插入括号矩阵：解析 \left...\right 定界符结构插入，光标落在内部矩阵左上角单元格 */
+const pickMatrixBracket = (item: MatrixBracketFormat) => {
 	activeTool.value = null
 	const holder = document.createElement('span')
 	appendNodes(holder, parseLatex(item.latex))
