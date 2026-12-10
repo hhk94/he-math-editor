@@ -12,7 +12,9 @@
 
 ## [未发布]
 
-预计版本：`0.2.0`
+（暂无）
+
+## [0.2.0] - 2026-12-10
 
 ### 新增
 
@@ -104,6 +106,7 @@
 
 ### 文档
 
+- 新增库包级 `packages/editor/README.md`（npm 包主页说明）：安装、`he-math-editor` / `full` / `style.css` 三个入口、`app.use` 与按需引入示例、MathJax 来源配置、i18n、环境要求与双许可说明。
 - TOOLBAR.md 新增第 10 节「导数符号弹层」（20 张重音符号卡片表与上下方位、序列化与解析规则、交互说明），导数符号按钮状态改为已支持；可编辑区能力表补充结构化导数符号及点击、方向键与整块删除说明，原第 10–12 节顺延为第 11–13 节；README.ai.md 同步导数符号节点的解析、渲染、序列化说明与回归项、测试文件清单。
 - TOOLBAR.md 导数符号章节扩充为三板块 24 卡（带框公式与顶线 / 底线卡片表、预填宽带卡与 CSS 横线说明），按钮矩阵与可编辑区能力表的命令数同步；README.ai.md 同步 `\boxed` / `\overline` / `\underline` 的解析、渲染、序列化与易错点。
 - TOOLBAR.md 导数符号章节扩至四板块 27 卡（新增「常用导数对象」卡片表、宽带卡与 Unicode `⊕` 交互说明、预览差异），更新记录追加一行；README.ai.md 同步弹层说明、测试文件清单与常用导数对象回归项。
@@ -196,6 +199,7 @@
 
 ### 工程
 
+- 发布 `he-math-editor@0.2.0` 到 npm 官方源：移除包 `private` 标记；`files` 移除与 `dist-lib/mathjax` 重复的 `public/mathjax`（包体积减少约 2.1MB）；补齐 `repository` / `homepage` / `bugs` / `keywords` / `author` / `publishConfig` 元数据；新增 `prepublishOnly` 发布前自动构建；`vite-plugin-dts` 限定 `src` 且排除 `__tests__`，类型产物不再包含测试声明。
 - 拆分 `HeFormulaEditor.vue` 的解析 / 渲染 / 序列化：新增 `packages/editor/src/components/formula/`——`types.ts`（`ParsedNode`）、`commands.ts`（分式 / 积分 / 大型运算符 / 函数 / 导数命令表与序列化反查表）、`parser.ts`（`parseLatex` 与全部读取器）、`renderer.ts`（`createFormulaRenderer(t)` 工厂 + 全部 `create*Element` / `appendNodes` / `renderInto`）、`serializer.ts`（`serializeNodes`）、`dom.ts`（槽位文本、括号段 / 堆栈行查询、`bigOpAriaKey`）与 `index.ts` barrel；SFC 只保留 `renderEditor` / `serializeEditor` 薄封装与交互逻辑，由 5765 行降至约 4386 行。渲染器通过工厂注入 `t`，不引入全局翻译状态；对外行为、DOM 结构与 LaTeX 往返不变，纯重构无 Breaking。
 - 工具栏目录数据与类型抽离到 `packages/editor/src/components/toolbar/catalog/`：原 `HeFormulaEditor.vue` 中的工具列表、符号表、10 个弹层的卡片数组与预览构建函数按模块拆为 `types.ts` / `tools.ts` / `previewUtils.ts` / 12 个模块文件 + `index.ts` barrel，SFC 由 6949 行降至约 5760 行，只保留解析 / 渲染 / 序列化与交互；对外行为、样式与导出不变，纯重构无 Breaking。
 - 工具栏弹层状态收敛为单一 `activeTool: ToolId | null`：替换原有 10 个独立布尔 ref（`fractionOpen` / `scriptsOpen` / … / `operatorOpen`），新增 `popoverToolIds` 标记已接入弹层的工具；`onToolClick` 只负责打开 / 切换 / 关闭，`onDocumentClick` 只需判断 `activeTool`，各 `pickXxx` 插入后统一置空，行为不变。

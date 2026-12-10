@@ -54,7 +54,10 @@ export default defineConfig({
 		// 生成 TypeScript 类型声明（.vue 组件由 volar 管线处理）
 		dts({
 			entryRoot: 'src',
-			outDir: 'dist-lib'
+			outDir: 'dist-lib',
+			// 只生成库源码类型声明，测试文件不进入发布产物
+			include: ['src/**/*.ts', 'src/**/*.vue'],
+			exclude: ['src/**/__tests__/**']
 		})
 	],
 	resolve: {
