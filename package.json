@@ -5,9 +5,12 @@
 	"description": "heMathEditor monorepo：packages/editor 是发布到 npm 的核心库，apps/demo 是演示站",
 	"scripts": {
 		"dev": "pnpm --filter @hemath/demo dev",
+		"dev:website": "pnpm --filter @hemath/website dev",
 		"build:lib": "pnpm --filter he-math-editor build",
-		"build": "pnpm --filter he-math-editor build && pnpm --filter @hemath/demo build",
+		"build": "pnpm --filter he-math-editor build && pnpm --filter @hemath/demo build && pnpm --filter @hemath/website build",
+		"build:website": "pnpm --filter @hemath/website build",
 		"preview": "pnpm --filter @hemath/demo preview",
+		"preview:website": "pnpm --filter @hemath/website preview",
 		"test": "pnpm --filter he-math-editor test"
 	},
 	"packageManager": "pnpm@12.15.0+sha512.b3951d6d6ff4a9f13dc7cf56cd28d2b8eb37dbcc9c68e52e1e1191873ea9f82a017287ab50baadc5ccc494f036c67c0e47eb13608c2fa36f47711b61ea128e61"

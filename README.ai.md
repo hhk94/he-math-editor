@@ -6,7 +6,7 @@
 
 Vue 3 + Vite 的「两层公式编辑器」：CodeMirror 6 负责 Markdown 正文，公式以 `$...$` / `$$...$$` 源码存储在文档中，但在编辑器里渲染为不可分割的整体标签；点击标签弹出 `HeFormulaEditor`（自研 KaTeX 输入 + MathJax 预览），确认后原位回写源码。
 
-当前状态：**pnpm monorepo**（`packageManager: pnpm@12.15.0`）。`packages/editor` 是发布到 npm 的核心库（`he-math-editor`，含 `./full` 离线入口与 `./style.css` 样式入口，构建产物 `dist-lib` + d.ts）；`apps/demo` 是演示站（`@hemath/demo`），通过 vite alias 直连库源码热更新。许可证为 AGPL-3.0 / 商业双许可（`packages/editor/LICENSE`）。
+当前状态：**pnpm monorepo**（`packageManager: pnpm@12.15.0`）。`packages/editor` 是发布到 npm 的核心库（`he-math-editor`，含 `./full` 离线入口与 `./style.css` 样式入口，构建产物 `dist-lib` + d.ts）；`apps/demo` 是演示站（`@hemath/demo`），通过 vite alias 直连库源码热更新；`apps/website` 是官方网站（`@hemath/website`），按 npm registry 真实安装 `he-math-editor ^0.2.0`。许可证为 AGPL-3.0 / 商业双许可（`packages/editor/LICENSE`）。
 
 ## 2. 架构分层
 
@@ -38,6 +38,12 @@ Vue 3 + Vite 的「两层公式编辑器」：CodeMirror 6 负责 Markdown 正�
       ├─ pages/ViewerPage.vue（/viewer）
       ├─ pages/InputPage.vue（/input，直接渲染 HeFormulaEditor）
       └─ pages/WysiwygPage.vue（/wysiwyg，占位页）
+└─ apps/website（官方网站 @hemath/website，npm 依赖 he-math-editor ^0.2.0，vue-router hash 路由 / /docs /examples，vue-i18n 中英双语）
+   └─ src/main.ts（引入 he-math-editor/full + style.css，合并官网文案进库 i18n）
+      ├─ pages/HomePage.vue（首页：特性 / 组件 / 场景 / 键入动画演示）
+      ├─ pages/DocsPage.vue（文档：安装 / 快速上手 / 入口 / 组件 API 表 / 工具函数 / 语法 / i18n）
+      ├─ pages/ExamplesPage.vue（示例：六大组件实操演示）
+      └─ components/CodeBlock.vue（代码块 + 复制按钮）
 ```
 
 ## 3. 文件地图
@@ -77,10 +83,16 @@ Vue 3 + Vite 的「两层公式编辑器」：CodeMirror 6 负责 Markdown 正�
 | `apps/demo/src/pages/*.vue` | EditorPage / InputPage / ViewerPage / WysiwygPage 演示页 | 默认导出页面组件 |
 | `apps/demo/src/styles/demo.scss` | 演示页公共样式：页面、卡片、按钮、标签 | - |
 | `apps/demo/vite.config.ts` | `@` → `apps/demo/src`；alias `he-math-editor` → `packages/editor/src/index.ts`（跨包热更新）；publicDir 复用库的 public | - |
+| `apps/website/src/main.ts` | 引入 `he-math-editor/full` + `style.css`（npm 产物），`installWebsiteMessages()` 合并官网文案进库 i18n，注册路由 | - |
+| `apps/website/src/router.ts` | vue-router `createWebHashHistory`：`/` / `/docs` / `/examples` + catch-all 重定向；scrollBehavior 带 hash 锚点偏移 76px | router |
+| `apps/website/src/pages/*.vue` | HomePage（首页营销 + 键入公式动画）/ DocsPage（文档 + TOC 即时滚动）/ ExamplesPage（组件实操） | 默认导出页面组件 |
+| `apps/website/src/i18n/` | 官网文案（zh-CN 为源，`export type WebsiteMessages = typeof messages`，en-US `satisfies` 校验）；含花括号的代码块文案**必须绕过 `t()`** 直取语言包对象 | 默认导出消息对象 |
+| `apps/website/src/styles/website.scss` | 官网主题（CSS 变量 / 容器 / 卡片 / 表格 / 双栏文档布局）；**不设 `scroll-behavior: smooth`**（Chromium 程序化滚动死锁） | - |
+| `apps/website/vite.config.ts` | 端口 3200；`math-` 前缀自定义元素；`@` → `apps/website/src`；**无库 alias**（走 npm 包产物，构建 emit tex-svg 资产） | - |
 | `packages/editor/src/assets/fonts/katex/` | KaTeX_Main / KaTeX_Math 字体文件（复制自 mathlive@0.100.0） | - |
 | `TOOLBAR.md` | 工具栏支持清单：按钮状态、分数格式、可编辑区能力与逐次更新记录 | - |
-| `pnpm-workspace.yaml` | workspace 定义（packages/* + apps/*）+ onlyBuiltDependencies | - |
-| 根 `package.json` | monorepo 脚本：`dev` / `build` / `build:lib` / `preview`（pnpm --filter） | - |
+| `pnpm-workspace.yaml` | workspace 定义（packages/* + apps/*）+ allowBuilds / onlyBuiltDependencies + minimumReleaseAgeExclude（he-math-editor@0.2.0） | - |
+| 根 `package.json` | monorepo 脚本：`dev` / `build` / `build:lib` / `preview` / `dev:website` / `build:website` / `preview:website`（pnpm --filter） | - |
 
 ## 4. 数据契约
 

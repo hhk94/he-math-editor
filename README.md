@@ -7,7 +7,7 @@ A math formula editor built with **Vue 3 + Vite**, using a two-layer editing mod
 - **Layer 1 `HeMdEditor`**: a Markdown editor (CodeMirror 6). Formulas are embedded as atomic labels; their internals cannot be edited directly in the document.
 - **Layer 2 `HeFormulaDialog`**: opened by clicking a formula label or the "∑ Formula" toolbar button. It embeds the custom `HeFormulaEditor` (structured editable formula area + live MathJax preview).
 
-The project is a **pnpm monorepo**: `packages/editor` is the core library published to npm as `he-math-editor`, and `apps/demo` is the demo site, developed against the library source through a workspace alias.
+The project is a **pnpm monorepo**: `packages/editor` is the core library published to npm as `he-math-editor`, `apps/demo` is the demo site (developed against the library source through a workspace alias), and `apps/website` is the official website (installs `he-math-editor` from the npm registry like any host project).
 
 ## Features
 
@@ -33,8 +33,12 @@ Requirements: Node.js 18+ (20+ recommended) and pnpm 10+ (the repo pins `package
 pnpm install
 pnpm dev          # demo site at http://localhost:3100
 pnpm build:lib    # build the library only → packages/editor/dist-lib
-pnpm build        # build library + demo (demo build includes type checking)
+pnpm build        # build library + demo + website (demo / website builds include type checking)
 pnpm preview      # preview the demo production build
+
+pnpm dev:website     # start the website dev server (http://localhost:3200)
+pnpm build:website   # build the website only → apps/website/dist
+pnpm preview:website # preview the website production build (http://localhost:4173)
 ```
 
 The demo uses lightweight hash routing (no vue-router):
@@ -84,17 +88,27 @@ heMathEditor/                       # pnpm monorepo
 │     ├─ vite.lib.config.ts         # Library-mode build (dist-lib + d.ts + style.css)
 │     └─ LICENSE                    # AGPL-3.0 / commercial dual licensing
 ├─ apps/
-│  └─ demo/                         # Demo site @hemath/demo
+│  ├─ demo/                         # Demo site @hemath/demo (workspace alias to library source)
+│  │  ├─ src/
+│  │  │  ├─ pages/                  # EditorPage / InputPage / ViewerPage / WysiwygPage
+│  │  │  ├─ i18n/                   # Demo-only messages (nav, page copy) merged into the library i18n
+│  │  │  ├─ styles/                 # demo.scss / index.scss
+│  │  │  ├─ App.vue                 # App shell: top navigation + hash routing
+│  │  │  └─ main.ts                 # app.use(HeMathEditor) full install
+│  │  └─ vite.config.ts             # alias straight to the library source (cross-package HMR); reuses the library public dir
+│  └─ website/                      # Official website @hemath/website (npm dep he-math-editor ^0.2.0)
 │     ├─ src/
-│     │  ├─ pages/                  # EditorPage / InputPage / ViewerPage / WysiwygPage
-│     │  ├─ i18n/                   # Demo-only messages (nav, page copy) merged into the library i18n
-│     │  ├─ styles/                 # demo.scss / index.scss
-│     │  ├─ App.vue                 # App shell: top navigation + hash routing
-│     │  └─ main.ts                 # app.use(HeMathEditor) full install
-│     └─ vite.config.ts             # alias straight to the library source (cross-package HMR); reuses the library public dir
+│     │  ├─ pages/                  # HomePage / DocsPage / ExamplesPage
+│     │  ├─ components/             # CodeBlock (code block + copy button)
+│     │  ├─ i18n/                   # Website-only messages (zh-CN / en-US) merged into the library i18n
+│     │  ├─ styles/website.scss     # Website theme styles
+│     │  ├─ router.ts               # vue-router hash routing (/ /docs /examples)
+│     │  ├─ App.vue                 # App shell: navigation + language switch + router view
+│     │  └─ main.ts                 # imports he-math-editor/full + style.css
+│     └─ vite.config.ts             # port 3200; no library alias (consumes the npm package, emits tex-svg asset)
 ├─ pnpm-workspace.yaml
 ├─ TOOLBAR.md / CHANGELOG.md / README*.md
-└─ package.json                     # Monorepo root scripts (dev / build / build:lib / preview)
+└─ package.json                     # Monorepo root scripts (dev / build / build:lib / preview / *:website)
 ```
 
 ## Using the npm Package
@@ -410,7 +424,7 @@ This project is dual-licensed under **AGPL-3.0 / Commercial** (see [packages/edi
 ## Development Conventions
 
 - Use **tabs** for indentation, `<script setup lang="ts">` for components, and `scoped` styles.
-- The monorepo uses **pnpm workspace**: root scripts are `pnpm dev` / `pnpm build` / `pnpm build:lib` / `pnpm preview`; npm is no longer used and `package-lock.json` has been removed.
+- The monorepo uses **pnpm workspace**: root scripts are `pnpm dev` / `pnpm build` / `pnpm build:lib` / `pnpm preview`, plus the website scripts `pnpm dev:website` / `pnpm build:website` / `pnpm preview:website`; npm is no longer used and `package-lock.json` has been removed.
 - Path aliases: inside the demo `@` points to `apps/demo/src`, and a vite alias maps `he-math-editor` straight to `packages/editor/src/index.ts` (cross-package HMR); inside the library use relative imports only, never `@`.
 - MathLive's `<math-field>` must remain a native custom element; both the demo and library build configs allow it via `isCustomElement`.
 - There is no automated test suite; run `pnpm build` before committing to verify types and the production build.

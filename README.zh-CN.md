@@ -7,7 +7,7 @@
 - **第一层 `HeMdEditor`**：Markdown 编辑器（CodeMirror 6），公式以整体标签嵌入正文，正文中不能修改公式局部内容。
 - **第二层 `HeFormulaDialog`**：点击公式标签或工具栏「∑ 公式」打开，内置 `HeFormulaEditor` 自研公式编辑（结构化可编辑公式区 + MathJax 实时预览）。
 
-项目是 **pnpm monorepo**：`packages/editor` 是发布到 npm 的核心库（包名 `he-math-editor`），`apps/demo` 是演示站，demo 通过 workspace 直连库源码开发。
+项目是 **pnpm monorepo**：`packages/editor` 是发布到 npm 的核心库（包名 `he-math-editor`），`apps/demo` 是演示站（workspace 直连库源码开发），`apps/website` 是官方网站（按 npm 流程真实安装 `he-math-editor`）。
 
 ## 特性
 
@@ -33,8 +33,12 @@
 pnpm install
 pnpm dev          # 启动演示站，默认 http://localhost:3100
 pnpm build:lib    # 仅构建库 → packages/editor/dist-lib
-pnpm build        # 构建库 + 演示站（demo 构建含类型检查）
+pnpm build        # 构建库 + 演示站 + 官网（demo / website 构建含类型检查）
 pnpm preview      # 预览演示站构建产物
+
+pnpm dev:website     # 启动官网开发服务器（http://localhost:3200）
+pnpm build:website   # 仅构建官网 → apps/website/dist
+pnpm preview:website # 预览官网构建产物（http://localhost:4173）
 ```
 
 演示页使用轻量 hash 路由（未引入 vue-router）：
@@ -84,17 +88,27 @@ heMathEditor/                       # pnpm monorepo
 │     ├─ vite.lib.config.ts         # 库模式构建（dist-lib + d.ts + style.css）
 │     └─ LICENSE                    # AGPL-3.0 / 商业双许可
 ├─ apps/
-│  └─ demo/                         # 演示站 @hemath/demo
+│  ├─ demo/                         # 演示站 @hemath/demo（workspace 直连库源码）
+│  │  ├─ src/
+│  │  │  ├─ pages/                  # EditorPage / InputPage / ViewerPage / WysiwygPage
+│  │  │  ├─ i18n/                   # demo 专属文案（导航、页面说明），合并进库 i18n
+│  │  │  ├─ styles/                 # demo.scss / index.scss
+│  │  │  ├─ App.vue                 # 应用外壳：顶部导航 + hash 路由
+│  │  │  └─ main.ts                 # app.use(HeMathEditor) 整体安装
+│  │  └─ vite.config.ts             # alias 直连库源码（跨包热更新）；复用库的 public
+│  └─ website/                      # 官方网站 @hemath/website（npm 依赖 he-math-editor ^0.2.0）
 │     ├─ src/
-│     │  ├─ pages/                  # EditorPage / InputPage / ViewerPage / WysiwygPage
-│     │  ├─ i18n/                   # demo 专属文案（导航、页面说明），合并进库 i18n
-│     │  ├─ styles/                 # demo.scss / index.scss
-│     │  ├─ App.vue                 # 应用外壳：顶部导航 + hash 路由
-│     │  └─ main.ts                 # app.use(HeMathEditor) 整体安装
-│     └─ vite.config.ts             # alias 直连库源码（跨包热更新）；复用库的 public
+│     │  ├─ pages/                  # HomePage / DocsPage / ExamplesPage
+│     │  ├─ components/             # CodeBlock（代码块 + 复制按钮）
+│     │  ├─ i18n/                   # 官网专属文案（zh-CN / en-US），合并进库 i18n
+│     │  ├─ styles/website.scss     # 官网主题样式
+│     │  ├─ router.ts               # vue-router hash 路由（/ /docs /examples）
+│     │  ├─ App.vue                 # 应用外壳：导航 + 语言切换 + 路由出口
+│     │  └─ main.ts                 # 引入 he-math-editor/full + style.css
+│     └─ vite.config.ts             # 端口 3200；无库 alias（走 npm 包产物，含 tex-svg 资产）
 ├─ pnpm-workspace.yaml
 ├─ TOOLBAR.md / CHANGELOG.md / README*.md
-└─ package.json                     # monorepo 根脚本（dev / build / build:lib / preview）
+└─ package.json                     # monorepo 根脚本（dev / build / build:lib / preview / *:website）
 ```
 
 ## 作为 npm 包使用
@@ -410,7 +424,7 @@ $$
 ## 开发约定
 
 - 代码缩进使用 **Tab**，组件使用 `<script setup lang="ts">`，样式使用 `scoped`。
-- monorepo 使用 **pnpm workspace**：根脚本 `pnpm dev` / `pnpm build` / `pnpm build:lib` / `pnpm preview`；不再使用 npm，`package-lock.json` 已移除。
+- monorepo 使用 **pnpm workspace**：根脚本 `pnpm dev` / `pnpm build` / `pnpm build:lib` / `pnpm preview` 与官网脚本 `pnpm dev:website` / `pnpm build:website` / `pnpm preview:website`；不再使用 npm，`package-lock.json` 已移除。
 - 路径别名：demo 内 `@` 指向 `apps/demo/src`，并通过 vite alias 把 `he-math-editor` 直连 `packages/editor/src/index.ts`（跨包热更新）；库内部一律使用相对导入，不使用 `@`。
 - MathLive 的 `<math-field>` 需保留为原生自定义元素，demo 与库构建配置中均通过 `isCustomElement` 放行。
 - 项目暂无自动化测试，提交前至少执行一次 `pnpm build` 完成类型检查与构建验证。
