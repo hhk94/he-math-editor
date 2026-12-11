@@ -7,6 +7,8 @@ A math formula editor built with **Vue 3 + Vite**, using a two-layer editing mod
 - **Layer 1 `HeMdEditor`**: a Markdown editor (CodeMirror 6). Formulas are embedded as atomic labels; their internals cannot be edited directly in the document.
 - **Layer 2 `HeFormulaDialog`**: opened by clicking a formula label or the "∑ Formula" toolbar button. It embeds the custom `HeFormulaEditor` (structured editable formula area + live MathJax preview).
 
+Official website (overview / docs / live examples, bilingual): <https://37ovpryadko1s0oeaj1.traesite.cn>
+
 The project is a **pnpm monorepo**: `packages/editor` is the core library published to npm as `he-math-editor`, `apps/demo` is the demo site (developed against the library source through a workspace alias), and `apps/website` is the official website (installs `he-math-editor` from the npm registry like any host project).
 
 ## Features
@@ -113,21 +115,49 @@ heMathEditor/                       # pnpm monorepo
 
 ## Using the npm Package
 
+> Full component API and interactive examples on the official website: <https://37ovpryadko1s0oeaj1.traesite.cn> ([Docs](https://37ovpryadko1s0oeaj1.traesite.cn/#/docs) / [Examples](https://37ovpryadko1s0oeaj1.traesite.cn/#/examples)).
+
+Install (`vue` / `vue-i18n` are peer dependencies provided by the host project):
+
 ```bash
 pnpm add he-math-editor
-# Offline scenario: just import from the full entry, no extra setup
 ```
 
+Minimal setup example (after the plugin install, components are registered globally):
+
 ```ts
-// Full install (recommended): installs the bundled i18n and registers all components
+// main.ts
+import { createApp } from 'vue'
 import HeMathEditor from 'he-math-editor'
 import 'he-math-editor/style.css'
-app.use(HeMathEditor)
+import App from './App.vue'
 
-// On-demand imports (tree-shakeable)
+// app.use(HeMathEditor) installs the bundled i18n (the vue-i18n instance is created
+// inside the library, so the host does not need its own) and registers all six
+// core components globally, no per-component imports needed
+createApp(App).use(HeMathEditor).mount('#app')
+```
+
+```vue
+<!-- App.vue -->
+<template>
+  <HeMdEditor v-model="md" />
+</template>
+
+<script setup lang="ts">
+import { ref } from 'vue'
+
+const md = ref('Inline formula $E=mc^2$, display formula:\n\n$$\n\\int_a^b f(x)\\,dx\n$$')
+</script>
+```
+
+On-demand imports and offline environments:
+
+```ts
+// On-demand imports (tree-shakeable); style.css is still imported once
 import { HeMdEditor, HeFormulaDialog } from 'he-math-editor'
 
-// Offline environments (bundled MathJax, no CDN dependency)
+// Offline environments (bundled MathJax, no CDN dependency): switch to the full entry
 import HeMathEditor from 'he-math-editor/full'
 ```
 

@@ -14,7 +14,7 @@
 
 ### 新增
 
-- 新增官方网站 `apps/website`（`@hemath/website`，Vue 3 + Vite + vue-router + vue-i18n，中英双语）：首页（特性 / 组件 / 场景 / 技术栈介绍与键入公式动画演示）、文档页（安装、快速上手、入口说明、六个组件的 Props / Events / Methods API 表格与示例代码、工具函数、公式语法、国际化）、示例页（HeMdEditor / HeMdViewer / HeFormulaDialog / HeMathInput + HeMathPreview / HeFormulaEditor 实操演示）。网站通过 npm registry 真实安装 `he-math-editor ^0.2.0`（`full` 入口 + `style.css`），验证「宿主项目按 npm 流程集成」的完整链路，MathJax `tex-svg.js` 随构建产物离线部署，不依赖 CDN。hash 路由免服务器 rewrite，支持中英文切换（文档标题同步）。
+- 新增官方网站 `apps/website`（`@hemath/website`，Vue 3 + Vite + vue-router + vue-i18n，中英双语）：首页（特性 / 组件 / 场景 / 技术栈介绍与键入公式动画演示）、文档页（安装、快速上手、入口说明、六个组件的 Props / Events / Methods API 表格与示例代码、工具函数、公式语法、国际化）、示例页（HeMdEditor / HeMdViewer / HeFormulaDialog / HeMathInput + HeMathPreview / HeFormulaEditor 实操演示）。网站通过 npm registry 真实安装 `he-math-editor ^0.2.0`（`full` 入口 + `style.css`），验证「宿主项目按 npm 流程集成」的完整链路，MathJax `tex-svg.js` 随构建产物离线部署，不依赖 CDN。hash 路由免服务器 rewrite，支持中英文切换（文档标题同步）。在线地址：<https://37ovpryadko1s0oeaj1.traesite.cn>。
 
 ### 工程
 

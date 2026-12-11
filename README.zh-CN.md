@@ -7,6 +7,8 @@
 - **第一层 `HeMdEditor`**：Markdown 编辑器（CodeMirror 6），公式以整体标签嵌入正文，正文中不能修改公式局部内容。
 - **第二层 `HeFormulaDialog`**：点击公式标签或工具栏「∑ 公式」打开，内置 `HeFormulaEditor` 自研公式编辑（结构化可编辑公式区 + MathJax 实时预览）。
 
+官方网站（介绍 / 文档 / 在线示例，中英双语）：<https://37ovpryadko1s0oeaj1.traesite.cn>
+
 项目是 **pnpm monorepo**：`packages/editor` 是发布到 npm 的核心库（包名 `he-math-editor`），`apps/demo` 是演示站（workspace 直连库源码开发），`apps/website` 是官方网站（按 npm 流程真实安装 `he-math-editor`）。
 
 ## 特性
@@ -113,21 +115,48 @@ heMathEditor/                       # pnpm monorepo
 
 ## 作为 npm 包使用
 
+> 组件完整 API 与可交互示例见官方网站：<https://37ovpryadko1s0oeaj1.traesite.cn>（[文档说明](https://37ovpryadko1s0oeaj1.traesite.cn/#/docs) / [示例页](https://37ovpryadko1s0oeaj1.traesite.cn/#/examples)）。
+
+安装（`vue` / `vue-i18n` 为 peer 依赖，随宿主项目提供）：
+
 ```bash
 pnpm add he-math-editor
-# 或离线场景：无需额外配置，直接从 full 入口引入
 ```
 
+基本接入示例（整体安装后组件已全局注册，模板直接使用）：
+
 ```ts
-// 整体接入（推荐）：自动安装内置 i18n 并注册全部组件
+// main.ts
+import { createApp } from 'vue'
 import HeMathEditor from 'he-math-editor'
 import 'he-math-editor/style.css'
-app.use(HeMathEditor)
+import App from './App.vue'
 
-// 按需引入（支持 tree-shaking）
+// app.use(HeMathEditor) 自动安装库内置的 i18n（vue-i18n 实例由库内部创建并导出，
+// 宿主无需自建），并把六个核心组件注册为全局组件，无需逐个 import
+createApp(App).use(HeMathEditor).mount('#app')
+```
+
+```vue
+<!-- App.vue -->
+<template>
+  <HeMdEditor v-model="md" />
+</template>
+
+<script setup lang="ts">
+import { ref } from 'vue'
+
+const md = ref('行内公式 $E=mc^2$，行间公式：\n\n$$\n\\int_a^b f(x)\\,dx\n$$')
+</script>
+```
+
+按需引入与离线环境：
+
+```ts
+// 按需引入（支持 tree-shaking），样式仍需引入一次 style.css
 import { HeMdEditor, HeFormulaDialog } from 'he-math-editor'
 
-// 离线环境（内置 MathJax，不依赖任何 CDN）
+// 离线环境（内置 MathJax，不依赖任何 CDN）：整体入口换成 full 即可
 import HeMathEditor from 'he-math-editor/full'
 ```
 
