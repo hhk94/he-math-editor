@@ -2,12 +2,12 @@
 
 [English](./README.md) | 简体中文
 
+**官方网站**（介绍 / 文档 / 在线示例，中英双语）：<https://37ovpryadko1s0oeaj1.traesite.cn>
+
 基于 **Vue 3 + Vite** 的数学公式编辑器，采用「两层编辑」架构：
 
 - **第一层 `HeMdEditor`**：Markdown 编辑器（CodeMirror 6），公式以整体标签嵌入正文，正文中不能修改公式局部内容。
 - **第二层 `HeFormulaDialog`**：点击公式标签或工具栏「∑ 公式」打开，内置 `HeFormulaEditor` 自研公式编辑（结构化可编辑公式区 + MathJax 实时预览）。
-
-官方网站（介绍 / 文档 / 在线示例，中英双语）：<https://37ovpryadko1s0oeaj1.traesite.cn>
 
 项目是 **pnpm monorepo**：`packages/editor` 是发布到 npm 的核心库（包名 `he-math-editor`），`apps/demo` 是演示站（workspace 直连库源码开发），`apps/website` 是官方网站（按 npm 流程真实安装 `he-math-editor`）。
 

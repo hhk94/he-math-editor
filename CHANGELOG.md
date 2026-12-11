@@ -18,7 +18,7 @@
 
 ### 文档
 
-- README（中英双语）公布官方网站在线地址 <https://37ovpryadko1s0oeaj1.traesite.cn>；「作为 npm 包使用」章节重写：顶部补充官网文档页 / 示例页直达链接，新增基本接入示例（`main.ts` 整体安装 `app.use(HeMathEditor)` + `App.vue` 中 `<HeMdEditor v-model>` 最小用法，注明库内置 i18n 自动安装、六组件全局注册，宿主无需自建 vue-i18n 实例），按需引入与离线 `full` 入口作为变体单独成块。
+- README（中英双语）公布官方网站在线地址 <https://37ovpryadko1s0oeaj1.traesite.cn>，链接置于文档开头（语言切换行之下、简介之前）独立一排并加粗以突出展示；「作为 npm 包使用」章节重写：顶部补充官网文档页 / 示例页直达链接，新增基本接入示例（`main.ts` 整体安装 `app.use(HeMathEditor)` + `App.vue` 中 `<HeMdEditor v-model>` 最小用法，注明库内置 i18n 自动安装、六组件全局注册，宿主无需自建 vue-i18n 实例），按需引入与离线 `full` 入口作为变体单独成块。
 
 ### 工程
 

@@ -2,12 +2,12 @@
 
 English | [简体中文](./README.zh-CN.md)
 
+**Official website** (overview / docs / live examples, bilingual): <https://37ovpryadko1s0oeaj1.traesite.cn>
+
 A math formula editor built with **Vue 3 + Vite**, using a two-layer editing model:
 
 - **Layer 1 `HeMdEditor`**: a Markdown editor (CodeMirror 6). Formulas are embedded as atomic labels; their internals cannot be edited directly in the document.
 - **Layer 2 `HeFormulaDialog`**: opened by clicking a formula label or the "∑ Formula" toolbar button. It embeds the custom `HeFormulaEditor` (structured editable formula area + live MathJax preview).
-
-Official website (overview / docs / live examples, bilingual): <https://37ovpryadko1s0oeaj1.traesite.cn>
 
 The project is a **pnpm monorepo**: `packages/editor` is the core library published to npm as `he-math-editor`, `apps/demo` is the demo site (developed against the library source through a workspace alias), and `apps/website` is the official website (installs `he-math-editor` from the npm registry like any host project).
 
