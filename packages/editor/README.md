@@ -2,6 +2,8 @@
 
 English | [简体中文](https://github.com/hhk94/he-math-editor/blob/master/README.zh-CN.md)
 
+**Official website** (overview / docs / live examples, bilingual): <https://37ovpryadko1s0oeaj1.traesite.cn>
+
 A math formula editor for Vue 3: a CodeMirror-based Markdown editor with atomic `$...$` / `$$...$$` formulas, a structured LaTeX formula editor, and MathJax rendering.
 
 - `HeMdEditor`: split Markdown editor. Formulas are atomic labels; click a label to edit it in place.
@@ -28,7 +30,19 @@ import 'he-math-editor/style.css'
 createApp(App).use(HeMathEditor).mount('#app')
 ```
 
-`app.use(HeMathEditor)` installs the bundled i18n instance and registers all components globally.
+`app.use(HeMathEditor)` installs the bundled i18n instance (no host-side vue-i18n setup needed) and registers all components globally. Minimal usage:
+
+```vue
+<template>
+  <HeMdEditor v-model="md" />
+</template>
+
+<script setup lang="ts">
+import { ref } from 'vue'
+
+const md = ref('Inline formula $E=mc^2$, display formula:\n\n$$\n\\int_a^b f(x)\\,dx\n$$')
+</script>
+```
 
 On-demand imports are tree-shakeable:
 
@@ -80,6 +94,7 @@ Dual licensed: **AGPL-3.0-or-later** for open-source use, or a **commercial lice
 
 ## Links
 
+- Website: <https://37ovpryadko1s0oeaj1.traesite.cn> ([Docs](https://37ovpryadko1s0oeaj1.traesite.cn/#/docs) / [Examples](https://37ovpryadko1s0oeaj1.traesite.cn/#/examples))
 - Repository: <https://github.com/hhk94/he-math-editor>
 - Mirror: <https://gitee.com/hkchina/he-math-editor>
 - Issues: <https://github.com/hhk94/he-math-editor/issues>

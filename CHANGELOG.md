@@ -12,6 +12,10 @@
 
 ## [未发布]
 
+（暂无）
+
+## [0.2.1] - 2026-12-11
+
 ### 新增
 
 - 新增官方网站 `apps/website`（`@hemath/website`，Vue 3 + Vite + vue-router + vue-i18n，中英双语）：首页（特性 / 组件 / 场景 / 技术栈介绍与键入公式动画演示）、文档页（安装、快速上手、入口说明、六个组件的 Props / Events / Methods API 表格与示例代码、工具函数、公式语法、国际化）、示例页（HeMdEditor / HeMdViewer / HeFormulaDialog / HeMathInput + HeMathPreview / HeFormulaEditor 实操演示）。网站通过 npm registry 真实安装 `he-math-editor ^0.2.0`（`full` 入口 + `style.css`），验证「宿主项目按 npm 流程集成」的完整链路，MathJax `tex-svg.js` 随构建产物离线部署，不依赖 CDN。hash 路由免服务器 rewrite，支持中英文切换（文档标题同步）。在线地址：<https://37ovpryadko1s0oeaj1.traesite.cn>。
@@ -19,6 +23,7 @@
 ### 文档
 
 - README（中英双语）公布官方网站在线地址 <https://37ovpryadko1s0oeaj1.traesite.cn>，链接置于文档开头（语言切换行之下、简介之前）独立一排并加粗以突出展示；「作为 npm 包使用」章节重写：顶部补充官网文档页 / 示例页直达链接，新增基本接入示例（`main.ts` 整体安装 `app.use(HeMathEditor)` + `App.vue` 中 `<HeMdEditor v-model>` 最小用法，注明库内置 i18n 自动安装、六组件全局注册，宿主无需自建 vue-i18n 实例），按需引入与离线 `full` 入口作为变体单独成块。
+- 包 `packages/editor/README.md` 同步官网信息：开头（语言切换行之下）独立一排加粗官网链接，`Usage` 补 `<HeMdEditor v-model>` 最小用法示例，`Links` 增加 Website（含文档页 / 示例页直达链接）；`package.json` 的 `homepage` 由 GitHub readme 改为官网地址 <https://37ovpryadko1s0oeaj1.traesite.cn>，npm 页面随之展示官网链接。本次发版仅文档与元数据更新，包代码不变。
 
 ### 工程
 

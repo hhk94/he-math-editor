@@ -1,6 +1,6 @@
 {
 	"name": "he-math-editor",
-	"version": "0.2.0",
+	"version": "0.2.1",
 	"type": "module",
 	"description": "heMathEditor - 基于 MathLive + MathJax 的数学公式编辑器（Markdown 编辑 + 公式原子化 + 所见即所得公式输入）",
 	"license": "SEE LICENSE IN LICENSE",
@@ -10,7 +10,7 @@
 		"url": "git+https://github.com/hhk94/he-math-editor.git",
 		"directory": "packages/editor"
 	},
-	"homepage": "https://github.com/hhk94/he-math-editor#readme",
+	"homepage": "https://37ovpryadko1s0oeaj1.traesite.cn",
 	"bugs": {
 		"url": "https://github.com/hhk94/he-math-editor/issues"
 	},
